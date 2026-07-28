@@ -139,4 +139,11 @@ export const galleryItems: GalleryItem[] = [
   { src: '/images/products/p3/1.jpg', alt: 'Pink Karwa with peacock-green fan artwork', category: 'Designer Latkan' },
   { src: '/images/products/p4/1.jpg', alt: 'Lidded yellow Karwa with red leaf detailing', category: 'Designer Latkan' },
   { src: '/images/products/p6/1.jpg', alt: 'Lidded pink Karwa with fan and shell motifs', category: 'Designer Latkan' },
+  { src: '/images/events/event-1.jpg', alt: 'District officials inaugurate the Radhe Radhe Self Help Group stall at a government NRLM exhibition', category: 'Our Events' },
+  { src: '/images/events/event-2.jpg', alt: 'Our women artisans present their handcrafted clay Karwas at the exhibition stall', category: 'Our Events' },
+  { src: '/images/events/event-3.jpg', alt: 'A handcrafted Karwa gifted to visiting officials at the NRLM exhibition', category: 'Our Events' },
+  { src: '/images/events/event-4.jpg', alt: 'Guests admiring the Radhe Radhe collection of festive clay Karwas on display', category: 'Our Events' },
+  { src: '/images/events/event-5.jpg', alt: 'Handcrafted clay Karwas neatly arranged at the Radhe Radhe exhibition stall', category: 'Our Events' },
+  { src: '/images/events/event-6.jpg', alt: 'Visitors exploring the Radhe Radhe Self Help Group stall at the government mela', category: 'Our Events' },
+  { src: '/images/events/event-7.jpg', alt: 'The Radhe Radhe team welcoming officials to their government-supported handicraft stall', category: 'Our Events' },
 ];

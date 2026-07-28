@@ -28,7 +28,7 @@ export const siteConfig = {
     manager: 'Rukmani',
   },
   social: {
-    instagram: 'https://instagram.com/radheradheshg',
+    instagram: 'https://instagram.com/radhe_radhe_shg',
     facebook: 'https://facebook.com/radheradheshg',
   },
   // Search engine verification codes

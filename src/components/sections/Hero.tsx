@@ -68,7 +68,7 @@ export function Hero() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-ink/10 shadow-soft sm:rounded-3xl">
             <SmartImage
               src="/images/hero/hero-karwa.jpg"
-              alt="Premium handcrafted clay Karwa with golden lace and colourful tassels"
+              alt="Handcrafted clay Karwa with golden lace and colourful tassels, styled with lit diyas and marigolds for Karwa Chauth"
               fill
               priority
               sizes="(max-width: 1024px) 90vw, 45vw"

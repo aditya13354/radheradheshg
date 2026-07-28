@@ -36,7 +36,8 @@ export type GalleryCategory =
   | 'Premium Painted'
   | 'Swastik Karwa'
   | 'Designer Latkan'
-  | 'Decorative';
+  | 'Decorative'
+  | 'Our Events';
 
 export interface Testimonial {
   name: string;

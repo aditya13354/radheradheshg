@@ -15,6 +15,7 @@ const categories: (GalleryCategory | 'All')[] = [
   'Swastik Karwa',
   'Designer Latkan',
   'Decorative',
+  'Our Events',
 ];
 
 export function GalleryGrid() {

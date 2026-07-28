@@ -33,8 +33,8 @@ export function AboutPreview() {
             <motion.div variants={fadeUp} className="mt-8 space-y-4">
               <div className="relative aspect-square overflow-hidden rounded-3xl border border-gold/20 shadow-soft">
                 <SmartImage
-                  src="/images/products/p5/1.jpg"
-                  alt="A handcrafted Karwa being finished with golden sequin lace"
+                  src="/images/events/event-2.jpg"
+                  alt="Our women artisans presenting their handcrafted clay Karwas at a government NRLM exhibition"
                   fill
                   sizes="45vw"
                   className="object-cover"
