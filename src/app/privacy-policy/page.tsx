@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
 
       <section className="section container-px">
         <div className="mx-auto max-w-3xl">
-          <p className="text-sm text-ink/60 dark:text-ivory/60">
+          <p className="text-sm text-ink/60">
             Last updated: {new Date().toLocaleDateString('en-IN', {
               year: 'numeric',
               month: 'long',
@@ -72,20 +72,20 @@ export default function PrivacyPolicyPage() {
           <div className="mt-8 space-y-8">
             {sections.map((section) => (
               <div key={section.heading}>
-                <h2 className="font-display text-xl font-semibold text-maroon dark:text-gold-100">
+                <h2 className="font-display text-2xl text-maroon">
                   {section.heading}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-ink/70 dark:text-ivory/70">
+                <p className="mt-3 text-base leading-relaxed text-ink/70">
                   {section.body}
                 </p>
               </div>
             ))}
 
             <div className="rounded-3xl border border-gold/20 bg-gold/5 p-6">
-              <h2 className="font-display text-xl font-semibold text-maroon dark:text-gold-100">
+              <h2 className="font-display text-2xl text-maroon">
                 Contact Us
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink/70 dark:text-ivory/70">
+              <p className="mt-3 text-base leading-relaxed text-ink/70">
                 For any questions about this Privacy Policy, please reach us at{' '}
                 <a
                   href={mailLink('Privacy Policy Enquiry')}

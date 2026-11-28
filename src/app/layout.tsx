@@ -1,25 +1,23 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Poppins, Noto_Sans_Devanagari } from 'next/font/google';
+import { Fraunces, DM_Sans, Noto_Sans_Devanagari } from 'next/font/google';
 import '@/styles/globals.css';
 import { siteConfig } from '@/lib/site';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp';
-import { BackToTop } from '@/components/layout/BackToTop';
-import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { JsonLd } from '@/components/seo/JsonLd';
 
-const playfair = Playfair_Display({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-playfair',
+  style: ['normal', 'italic'],
+  axes: ['opsz', 'SOFT'],
+  variable: '--font-fraunces',
   display: 'swap',
 });
 
-const poppins = Poppins({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-poppins',
+  variable: '--font-dmsans',
   display: 'swap',
 });
 
@@ -108,7 +106,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: '#8B1E3F',
+  themeColor: '#F5EFE6',
   width: 'device-width',
   initialScale: 1,
 };
@@ -122,16 +120,14 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${playfair.variable} ${poppins.variable} ${notoDevanagari.variable}`}
+      className={`${fraunces.variable} ${dmSans.variable} ${notoDevanagari.variable}`}
     >
       <body className="font-body antialiased">
         <JsonLd />
-        <ScrollProgress />
         <Navbar />
         <main>{children}</main>
         <Footer />
         <FloatingWhatsApp />
-        <BackToTop />
       </body>
     </html>
   );

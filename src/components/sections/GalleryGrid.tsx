@@ -52,8 +52,8 @@ export function GalleryGrid() {
             className={cn(
               'shrink-0 rounded-full px-4 py-2 text-xs font-medium transition-all sm:px-5 sm:text-sm',
               filter === cat
-                ? 'bg-maroon-gradient text-ivory shadow-soft'
-                : 'border border-maroon/15 text-ink/70 hover:border-maroon/40 dark:border-gold/20 dark:text-ivory/70',
+                ? 'bg-ink text-ivory'
+                : 'border border-ink/15 text-ink/70 hover:border-ink/40',
             )}
           >
             {cat}
@@ -77,7 +77,7 @@ export function GalleryGrid() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.4 }}
-              className="group relative mb-4 block w-full overflow-hidden rounded-3xl border border-maroon/10 shadow-soft dark:border-gold/10"
+              className="group relative mb-4 block w-full overflow-hidden border border-maroon/10"
             >
               <div
                 className={cn(
@@ -136,7 +136,7 @@ export function GalleryGrid() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[85vh] w-full max-w-3xl overflow-hidden rounded-3xl"
+              className="relative max-h-[85vh] w-full max-w-3xl overflow-hidden"
             >
               <div className="relative aspect-[4/3] w-full">
                 <SmartImage

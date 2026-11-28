@@ -2,17 +2,20 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Images } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 import { whatsappLink, waMessages } from '@/lib/whatsapp';
 import type { Product } from '@/types';
 import { fadeUp } from '@/animations/variants';
-import { cn } from '@/lib/utils';
 
 export function ProductCard({ product }: { product: Product }) {
   const images = product.images?.length ? product.images : [product.image];
   const [active, setActive] = useState(0);
+  const open = (i = 0) => {
+    setActive(i);
+    setLightbox(true);
+  };
   const [lightbox, setLightbox] = useState(false);
 
   const safeActive = active % images.length;
@@ -43,84 +46,55 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <>
-      <motion.article
-        variants={fadeUp}
-        className="group flex flex-col overflow-hidden rounded-xl border border-ink/10 bg-white shadow-soft dark:border-gold/10 dark:bg-maroon-800 sm:rounded-2xl"
-      >
+      <motion.article variants={fadeUp} className="group flex flex-col">
         <button
           type="button"
-          onClick={() => setLightbox(true)}
-          aria-label={`View photos of ${product.name}`}
-          className="relative block aspect-[4/3] w-full overflow-hidden"
+          onClick={() => open(0)}
+          aria-label={`View ${images.length} photos of ${product.name}`}
+          className="relative block aspect-[4/5] w-full overflow-hidden bg-sand"
         >
           <SmartImage
-            key={images[safeActive]}
-            src={images[safeActive]}
+            src={images[0]}
             alt={product.name}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
           />
-          {images.length > 1 && (
-            <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-maroon-900/70 px-2.5 py-1 text-[11px] font-medium text-ivory backdrop-blur">
-              <Images className="h-3.5 w-3.5" />
-              {images.length}
-            </span>
+          {images[1] && (
+            <SmartImage
+              src={images[1]}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+              className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            />
           )}
-          {product.nameHindi && (
-            <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 font-hindi text-xs font-medium text-maroon backdrop-blur">
-              {product.nameHindi}
+          {images.length > 1 && (
+            <span className="absolute bottom-3 left-3 bg-paper/90 px-2 py-1 text-[11px] text-ink">
+              {images.length} photos
             </span>
           )}
         </button>
 
-        {/* Thumbnail strip */}
-        {images.length > 1 && (
-          <div className="flex gap-2 overflow-x-auto px-4 pt-3 sm:px-5">
-            {images.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onClick={() => setActive(i)}
-                aria-label={`Show photo ${i + 1} of ${product.name}`}
-                className={cn(
-                  'relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border transition-all',
-                  i === safeActive
-                    ? 'border-terracotta ring-1 ring-terracotta'
-                    : 'border-ink/10 opacity-70 hover:opacity-100 dark:border-gold/15',
-                )}
-              >
-                <SmartImage src={src} alt="" fill sizes="44px" className="object-cover" />
-              </button>
-            ))}
+        <div className="mt-4 flex items-start justify-between gap-4">
+          <div>
+            <h3 className="font-display text-2xl leading-tight text-ink">{product.name}</h3>
+            {product.nameHindi && <p className="mt-1 font-hindi text-sm text-ink/45">{product.nameHindi}</p>}
           </div>
-        )}
-
-        <div className="flex flex-1 flex-col p-4 sm:p-5">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-terracotta">
-            {product.category}
+          <span className="mt-1.5 shrink-0 text-[11px] uppercase tracking-[0.15em] text-ink/45">
+            {product.category.replace(' Karwa', '')}
           </span>
-          <h3 className="mt-1 font-display text-lg font-semibold text-ink dark:text-gold-100">
-            {product.name}
-          </h3>
-          <p className="mt-1 text-sm text-ink/65 dark:text-ivory/65">
-            {product.tagline}
-          </p>
-
-          <div className="mt-auto pt-4">
-            <a
-              href={whatsappLink(waMessages.product(product.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp w-full"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              Enquire Now
-            </a>
-          </div>
         </div>
+        <p className="mt-2 text-sm leading-relaxed text-ink/65">{product.tagline}</p>
+        <a
+          href={whatsappLink(waMessages.product(product.name))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link-underline mt-4 self-start"
+        >
+          <WhatsAppIcon className="h-4 w-4" />
+          Ask price &amp; availability
+        </a>
       </motion.article>
 
       {/* Lightbox */}
@@ -131,7 +105,7 @@ export function ProductCard({ product }: { product: Product }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightbox(false)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-maroon-900/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/95 p-4"
           >
             <button
               type="button"
@@ -163,7 +137,7 @@ export function ProductCard({ product }: { product: Product }) {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-3xl"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
+              <div className="relative aspect-[4/3] w-full overflow-hidden ">
                 <SmartImage
                   src={images[safeActive]}
                   alt={`${product.name} — photo ${safeActive + 1}`}

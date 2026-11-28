@@ -1,40 +1,26 @@
-'use client';
+import { siteConfig } from '@/lib/site';
 
-import { motion } from 'framer-motion';
-import { Hand, Leaf, ShieldCheck, MapPin, Truck, Package } from 'lucide-react';
-import { fadeUp, viewportOnce } from '@/animations/variants';
-
-const items = [
-  { icon: Hand, label: '100% Handmade' },
-  { icon: Leaf, label: 'Eco-Friendly' },
-  { icon: ShieldCheck, label: 'Govt. Supported' },
-  { icon: MapPin, label: 'Made in India' },
-  { icon: Package, label: 'Safe Packaging' },
-  { icon: Truck, label: 'Pan-India Delivery' },
+const facts = [
+  { k: '16', v: 'signature designs, each painted by hand' },
+  { k: '100%', v: 'natural clay, sun-dried and kiln-finished' },
+  { k: 'NRLM', v: `registered women's collective under ${siteConfig.govt.scheme}` },
+  { k: 'Pan-India', v: 'dispatch in multi-layer protective packing' },
 ];
 
 export function TrustBar() {
   return (
-    <section className="border-y border-maroon/10 bg-white/60 dark:border-gold/10 dark:bg-white/5">
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        className="container-px grid grid-cols-3 gap-4 py-5 sm:grid-cols-3 sm:gap-6 sm:py-8 lg:grid-cols-6"
-      >
-        {items.map(({ icon: Icon, label }) => (
+    <section className="container-px pt-20 sm:pt-28">
+      <dl className="grid grid-cols-2 border-t border-ink/15 lg:grid-cols-4">
+        {facts.map((f, i) => (
           <div
-            key={label}
-            className="flex flex-col items-center gap-1.5 text-center sm:gap-2"
+            key={f.k}
+            className={`border-b border-ink/15 py-6 pr-4 lg:border-b-0 lg:py-8 ${i % 2 ? 'pl-4 sm:pl-6' : ''} ${i > 0 ? 'lg:border-l lg:pl-6' : ''}`}
           >
-            <Icon className="h-5 w-5 text-gold-500 sm:h-6 sm:w-6" />
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-ink/70 dark:text-ivory/70 sm:text-xs">
-              {label}
-            </span>
+            <dt className="font-display text-3xl text-ink sm:text-4xl">{f.k}</dt>
+            <dd className="mt-2 max-w-[14rem] text-sm leading-snug text-ink/60">{f.v}</dd>
           </div>
         ))}
-      </motion.div>
+      </dl>
     </section>
   );
 }

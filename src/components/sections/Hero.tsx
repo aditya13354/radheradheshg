@@ -1,81 +1,92 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { SmartImage } from '@/components/ui/SmartImage';
-import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 import { whatsappLink, waMessages } from '@/lib/whatsapp';
-import { fadeUp, staggerContainer } from '@/animations/variants';
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ivory pt-24 dark:bg-maroon-900 sm:pt-28 lg:pt-32">
-      <div className="container-px relative grid items-center gap-10 pb-14 sm:pb-20 lg:grid-cols-2 lg:gap-10 lg:pb-28">
+    <section className="relative pt-28 sm:pt-32 lg:pt-36">
+      <div className="container-px">
         <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="show"
-          className="text-center lg:text-left"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4 text-[11px] uppercase tracking-[0.2em] text-ink/55"
         >
-          <motion.span variants={fadeUp} className="eyebrow mb-4 sm:mb-6">
-            Government Supported &middot; UPSRLM / NRLM
-          </motion.span>
+          <span>Village Ugrah &middot; Saharanpur, U.P.</span>
+          <span className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-maroon" />
+            Now taking orders for the 2027 festive season
+          </span>
+        </motion.div>
 
-          <motion.h1
-            variants={fadeUp}
-            className="heading-xl font-semibold text-ink dark:text-gold-100"
-          >
-            Handcrafted Clay Karwas
-            <span className="mt-1 block text-gradient-gold sm:mt-2">& Handicrafts</span>
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUp}
-            className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ink/70 dark:text-ivory/70 sm:mt-6 sm:text-base lg:mx-0"
-          >
-            Premium handmade clay products crafted by rural women artisans of
-            Saharanpur. Wholesale, retail &amp; custom orders welcome.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUp}
-            className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3 lg:justify-start"
-          >
-            <a
-              href={whatsappLink(waMessages.catalogue)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
+        <div className="grid gap-10 pt-10 lg:grid-cols-12 lg:gap-8 lg:pt-14">
+          <div className="flex flex-col lg:col-span-7">
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease }}
+              className="heading-xl text-ink"
             >
-              <WhatsAppIcon className="h-4 w-4" />
-              WhatsApp Us
-            </a>
-            <Link href="/products" className="btn-primary">
-              View Products
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
-        </motion.div>
+              Clay Karwas, shaped and painted by{' '}
+              <span className="italic text-maroon">the women of Ugrah.</span>
+            </motion.h1>
 
-        {/* Hero image */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-ink/10 shadow-soft sm:rounded-3xl">
-            <SmartImage
-              src="/images/hero/hero-karwa.jpg"
-              alt="Handcrafted clay Karwa with golden lace and colourful tassels, styled with lit diyas and marigolds for Karwa Chauth"
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 45vw"
-              className="object-cover"
-            />
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease }}
+              className="mt-auto grid gap-8 pt-10 sm:grid-cols-2 lg:pt-16"
+            >
+              <p className="max-w-sm text-base leading-relaxed text-ink/70">
+                Radhe Radhe is a self help group of rural women making festive Mitti Karwas
+                for Karwa Chauth &mdash; for families, shops, wedding planners and brands
+                across India.
+              </p>
+              <div className="flex flex-col items-start gap-4">
+                <a
+                  href={whatsappLink(waMessages.catalogue)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  Get the catalogue on WhatsApp
+                </a>
+                <Link href="/products" className="link-underline">
+                  Browse the collection
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </motion.div>
           </div>
-        </motion.div>
+
+          <motion.figure
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, ease }}
+            className="lg:col-span-5"
+          >
+            <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+              <SmartImage
+                src="/images/hero/hero-karwa.jpg"
+                alt="Handcrafted red clay Karwa with golden lace and colourful tassels on a brass stand, surrounded by diyas and marigolds"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 flex justify-between text-xs text-ink/50">
+              <span>Paramparik Lal Karwa</span>
+              <span>Hand-painted natural clay</span>
+            </figcaption>
+          </motion.figure>
+        </div>
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ export default function GalleryPage() {
     <>
       <PageHero
         eyebrow="Gallery"
-        title="Craft, Community & Celebration"
+        title={<>Craft, community <span className="italic text-maroon">&amp; celebration.</span></>}
         subtitle="Browse our products, meet the women behind them and see the moments that make our story."
       />
       <GalleryGrid />

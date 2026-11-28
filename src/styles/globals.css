@@ -3,13 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --bg: #fff9f2;
-  --text: #2f2f2f;
-}
-
-.dark {
-  --bg: #1a1013;
-  --text: #f5e7ea;
+  --bg: #f5efe6;
+  --text: #1e1915;
 }
 
 html {
@@ -21,80 +16,76 @@ body {
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01';
 }
 
 @layer base {
   ::selection {
-    background-color: #c89b3c;
-    color: #fff;
+    background-color: #9e2b1f;
+    color: #f5efe6;
+  }
+  h1, h2, h3 {
+    font-variation-settings: 'opsz' 96, 'SOFT' 50;
   }
 }
 
 @layer components {
   .container-px {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
   }
 
   .section {
-    @apply py-14 sm:py-20 lg:py-28;
+    @apply py-20 sm:py-28 lg:py-32;
   }
 
+  /* Small caps label used above headings */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-600 dark:text-gold-300 sm:text-xs;
-  }
-
-  .eyebrow::before {
-    content: '';
-    @apply h-px w-4 bg-gold/60 sm:w-6;
+    @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-ink/55;
   }
 
   .heading-xl {
-    @apply font-display text-[1.75rem] leading-tight sm:text-4xl md:text-5xl lg:text-6xl;
+    @apply font-display text-[2.6rem] font-normal leading-[0.98] tracking-tightest sm:text-6xl lg:text-[5.5rem];
   }
 
   .heading-lg {
-    @apply font-display text-2xl leading-tight sm:text-3xl md:text-4xl lg:text-5xl;
+    @apply font-display text-[2rem] font-normal leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem];
   }
 
   .text-gradient-gold {
-    @apply text-gold-600 dark:text-gold-300;
+    @apply italic text-maroon;
+  }
+
+  .rule {
+    @apply border-t border-ink/15;
   }
 
   .glass-card {
-    @apply rounded-2xl border border-ink/10 bg-white shadow-soft dark:border-white/10 dark:bg-white/5;
+    @apply border border-ink/10 bg-white/50;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:px-6 sm:py-3;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
   .btn-primary {
-    @apply btn bg-maroon text-ivory hover:bg-maroon-700;
+    @apply btn bg-ink text-paper hover:bg-maroon;
   }
 
   .btn-gold {
-    @apply btn border border-gold/50 bg-white text-maroon hover:border-gold hover:bg-gold/5 dark:bg-transparent dark:text-gold-100;
+    @apply btn bg-paper text-ink hover:bg-white;
   }
 
   .btn-outline {
-    @apply btn border border-ink/20 bg-transparent text-ink hover:border-ink dark:border-gold/30 dark:text-gold-100;
+    @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper;
   }
 
   .btn-whatsapp {
-    @apply btn bg-[#25D366] text-white hover:bg-[#1ebe5a];
+    @apply btn bg-maroon text-paper hover:bg-maroon-700;
   }
-}
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #c89b3c;
-  border-radius: 999px;
+  .link-underline {
+    @apply relative inline-flex items-center gap-2 text-sm font-medium text-ink after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

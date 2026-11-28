@@ -41,16 +41,16 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact Us"
-        title="Let's Start a Conversation"
-        subtitle="Have a question, a bulk requirement or a custom idea? We're just one message away and usually reply within minutes."
+        title={<>Write to us, <span className="italic text-maroon">or just call.</span></>}
+        subtitle="Have a question, a bulk requirement or a custom idea? We usually reply the same day."
       />
 
       <section className="section container-px">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
           {/* Contact info */}
           <div>
-            <div className="rounded-2xl border border-maroon/10 bg-white/70 p-5 shadow-soft dark:border-gold/10 dark:bg-maroon-800 sm:rounded-3xl sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-maroon dark:text-gold-100">
+            <div className="rounded-2xl border border-maroon/10 bg-white/70 p-5 sm:rounded-3xl sm:p-8">
+              <h2 className="font-display text-3xl text-maroon">
                 {siteConfig.name}
               </h2>
               <p className="mt-1 font-hindi text-sm text-terracotta">
@@ -59,14 +59,14 @@ export default function ContactPage() {
 
               <ul className="mt-8 space-y-6">
                 <li className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold-600">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-gold/15 text-gold-600">
                     <MapPin className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-maroon dark:text-gold-100">
+                    <p className="text-sm font-semibold text-maroon">
                       Address
                     </p>
-                    <p className="mt-1 text-sm text-ink/70 dark:text-ivory/70">
+                    <p className="mt-1 text-sm text-ink/70">
                       {address.line1}, {address.line2}
                       <br />
                       {address.district}, {address.state}
@@ -77,18 +77,18 @@ export default function ContactPage() {
                 </li>
 
                 <li className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold-600">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-gold/15 text-gold-600">
                     <Phone className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-maroon dark:text-gold-100">
+                    <p className="text-sm font-semibold text-maroon">
                       Phone
                     </p>
                     {phones.map((phone) => (
                       <a
                         key={phone}
                         href={`tel:+91${phone}`}
-                        className="mt-1 block text-sm text-ink/70 hover:text-maroon dark:text-ivory/70 dark:hover:text-gold-200"
+                        className="mt-1 block text-sm text-ink/70 hover:text-maroon"
                       >
                         +91 {phone}
                       </a>
@@ -97,16 +97,16 @@ export default function ContactPage() {
                 </li>
 
                 <li className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold-600">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-gold/15 text-gold-600">
                     <Mail className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-maroon dark:text-gold-100">
+                    <p className="text-sm font-semibold text-maroon">
                       Email
                     </p>
                     <a
                       href={mailLink()}
-                      className="mt-1 block text-sm text-ink/70 hover:text-maroon dark:text-ivory/70 dark:hover:text-gold-200"
+                      className="mt-1 block text-sm text-ink/70 hover:text-maroon"
                     >
                       {email}
                     </a>
@@ -114,14 +114,14 @@ export default function ContactPage() {
                 </li>
 
                 <li className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold-600">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-gold/15 text-gold-600">
                     <Clock className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-maroon dark:text-gold-100">
+                    <p className="text-sm font-semibold text-maroon">
                       Working Hours
                     </p>
-                    <p className="mt-1 text-sm text-ink/70 dark:text-ivory/70">
+                    <p className="mt-1 text-sm text-ink/70">
                       Mon &ndash; Sat: 9:00 AM &ndash; 7:00 PM
                     </p>
                   </div>
@@ -134,7 +134,7 @@ export default function ContactPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-maroon/15 text-maroon hover:bg-maroon/5 dark:border-gold/20 dark:text-gold-100"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-maroon/15 text-maroon hover:bg-maroon/5"
                 >
                   <Instagram className="h-5 w-5" />
                 </a>
@@ -143,18 +143,18 @@ export default function ContactPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-maroon/15 text-maroon hover:bg-maroon/5 dark:border-gold/20 dark:text-gold-100"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-maroon/15 text-maroon hover:bg-maroon/5"
                 >
                   <Facebook className="h-5 w-5" />
                 </a>
               </div>
             </div>
 
-            <div className="mt-6 rounded-3xl border border-gold/20 bg-gold/5 p-6">
+            <div className="mt-6 border border-gold/20 bg-gold/5 p-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
                 Government Supported
               </p>
-              <p className="mt-1 text-sm text-ink/70 dark:text-ivory/70">
+              <p className="mt-1 text-sm text-ink/70">
                 {siteConfig.govt.scheme} &middot; {siteConfig.govt.code}
               </p>
             </div>
@@ -162,11 +162,11 @@ export default function ContactPage() {
 
           {/* WhatsApp CTA + quick actions */}
           <div>
-            <div className="overflow-hidden rounded-3xl bg-maroon-gradient p-8 text-center text-ivory shadow-premium">
+            <div className="overflow-hidden bg-ink p-8 text-center text-ivory">
               <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366]">
                 <WhatsAppIcon className="h-8 w-8 text-white" />
               </span>
-              <h3 className="mt-5 font-display text-2xl font-semibold">
+              <h3 className="mt-5 font-display text-3xl">
                 Chat With Us Instantly
               </h3>
               <p className="mx-auto mt-3 max-w-md text-sm text-ivory/80">
@@ -197,8 +197,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-3xl border border-maroon/10 bg-white/70 p-6 dark:border-gold/10 dark:bg-maroon-800">
-              <p className="text-sm font-semibold text-maroon dark:text-gold-100">
+            <div className="mt-6 border border-maroon/10 bg-white/70 p-6">
+              <p className="text-sm font-semibold text-maroon">
                 Quick Enquiries
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -208,7 +208,7 @@ export default function ContactPage() {
                     href={whatsappLink(action.message)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-2xl border border-maroon/10 bg-ivory px-4 py-3 text-sm font-medium text-ink/80 transition-colors hover:border-gold/40 dark:border-gold/10 dark:bg-maroon-900 dark:text-ivory/80"
+                    className="flex items-center gap-2 border border-maroon/10 bg-ivory px-4 py-3 text-sm font-medium text-ink/80 transition-colors hover:border-gold/40"
                   >
                     <WhatsAppIcon className="h-4 w-4 flex-shrink-0 text-[#25D366]" />
                     {action.label}
@@ -220,8 +220,8 @@ export default function ContactPage() {
         </div>
 
         {/* Map */}
-        <div className="mt-10 overflow-hidden rounded-3xl border border-maroon/10 shadow-soft dark:border-gold/10">
-          <div className="relative aspect-[21/9] w-full bg-maroon-100/40 dark:bg-maroon-800">
+        <div className="mt-10 overflow-hidden border border-maroon/10">
+          <div className="relative aspect-[21/9] w-full bg-maroon-100/40">
             <iframe
               title="Radhe Radhe Self Help Group location"
               src="https://www.google.com/maps?q=Kailashpur,+Saharanpur,+Uttar+Pradesh+247001&output=embed"

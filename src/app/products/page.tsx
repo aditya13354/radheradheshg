@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/sections/PageHero';
 import { ProductsGrid } from '@/components/sections/ProductsGrid';
-import { Customization } from '@/components/sections/Customization';
 import { CtaBand } from '@/components/sections/CtaBand';
 
 export const metadata: Metadata = {
@@ -22,16 +21,12 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our Products"
-        title="Premium Handcrafted Clay Creations"
-        subtitle="Every product is handmade by rural women artisans. Discover our collections and message us for pricing, customization and bulk orders."
+        eyebrow="The collection · 16 designs"
+        title={<>Karwas for the <span className="italic text-maroon">2027 season.</span></>}
+        subtitle="Each design is shaped and painted by hand, so no two pieces are exactly alike. Tap any photo to see more angles."
       />
       <ProductsGrid />
-      <Customization />
-      <CtaBand
-        heading="Found Something You Love?"
-        subheading="Call us for retail, wholesale or bulk pricing, or tap WhatsApp to customize any design for your brand or event."
-      />
+      <CtaBand compact />
     </>
   );
 }

@@ -5,15 +5,15 @@ import { whatsappLink, waMessages } from '@/lib/whatsapp';
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-screen items-center justify-center bg-warm-radial px-6 dark:bg-maroon-900">
+    <section className="flex min-h-screen items-center justify-center bg-warm-radial px-6">
       <div className="text-center">
         <p className="font-display text-7xl font-bold text-gradient-gold sm:text-8xl">
           404
         </p>
-        <h1 className="mt-4 font-display text-3xl font-semibold text-maroon dark:text-gold-100">
+        <h1 className="mt-4 font-display text-3xl font-semibold text-maroon">
           This Page Wandered Off
         </h1>
-        <p className="mx-auto mt-3 max-w-md text-base text-ink/70 dark:text-ivory/70">
+        <p className="mx-auto mt-3 max-w-md text-base text-ink/70">
           The page you&apos;re looking for doesn&apos;t exist — but our beautiful
           handcrafted collections do. Let&apos;s get you back.
         </p>

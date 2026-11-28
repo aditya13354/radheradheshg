@@ -1,90 +1,55 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SmartImage } from '@/components/ui/SmartImage';
-import { fadeUp, staggerContainer, viewportOnce } from '@/animations/variants';
+import { siteConfig } from '@/lib/site';
 
 export function AboutPreview() {
   return (
     <section className="section container-px">
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewportOnce}
-          className="relative order-2 lg:order-1"
-        >
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <motion.div
-              variants={fadeUp}
-              className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-gold/20 shadow-soft"
-            >
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-7">
+          <div className="grid grid-cols-5 gap-3 sm:gap-4">
+            <div className="relative col-span-3 aspect-[4/5] overflow-hidden bg-sand">
               <SmartImage
-                src="/images/products/p1/1.jpg"
-                alt="A handcrafted Radhe Radhe Karwa on a festive Karwa Chauth thali"
+                src="/images/events/event-2.jpg"
+                alt="Women artisans of the group presenting their Karwas at a government NRLM exhibition"
                 fill
-                sizes="45vw"
+                sizes="(max-width: 1024px) 60vw, 35vw"
                 className="object-cover"
               />
-            </motion.div>
-            <motion.div variants={fadeUp} className="mt-8 space-y-4">
-              <div className="relative aspect-square overflow-hidden rounded-3xl border border-gold/20 shadow-soft">
+            </div>
+            <div className="col-span-2 flex flex-col gap-3 pt-16 sm:gap-4 sm:pt-24">
+              <div className="relative aspect-square overflow-hidden bg-sand">
                 <SmartImage
-                  src="/images/events/event-2.jpg"
-                  alt="Our women artisans presenting their handcrafted clay Karwas at a government NRLM exhibition"
+                  src="/images/events/event-4.jpg"
+                  alt="Visitors admiring the Karwa collection at the exhibition stall"
                   fill
-                  sizes="45vw"
+                  sizes="25vw"
                   className="object-cover"
                 />
               </div>
-              <div className="glass-card flex items-center gap-3 p-4">
-                <span className="font-display text-3xl font-bold text-gradient-gold">
-                  50k+
-                </span>
-                <span className="text-xs font-medium text-ink/70 dark:text-ivory/70">
-                  Products lovingly crafted by hand
-                </span>
-              </div>
-            </motion.div>
+              <p className="text-xs leading-relaxed text-ink/50">
+                At the district NRLM exhibition, where our Karwas were presented to visiting officials.
+              </p>
+            </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewportOnce}
-          className="order-1 lg:order-2"
-        >
-          <motion.span variants={fadeUp} className="eyebrow mb-3 sm:mb-5">
-            Our Story
-          </motion.span>
-          <motion.h2
-            variants={fadeUp}
-            className="heading-lg font-semibold text-maroon dark:text-gold-100"
-          >
-            Women-Led Handicraft Collective
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            className="mt-4 text-sm leading-relaxed text-ink/70 dark:text-ivory/70 sm:text-base"
-          >
-            Radhe Radhe Self Help Group was born in Village Ugrah, Saharanpur —
-            a community of rural women turning traditional clay craftsmanship
-            into sustainable livelihoods. Every product is handmade with care
-            and finished with pride.
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="mt-6">
-            <Link href="/about" className="btn-outline">
-              Read Our Story
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
-        </motion.div>
+        <div className="flex flex-col justify-center lg:col-span-4 lg:col-start-9">
+          <span className="eyebrow">Who makes them</span>
+          <h2 className="heading-lg mt-4 text-ink">
+            Every Karwa carries <span className="italic">a name and a family.</span>
+          </h2>
+          <p className="mt-8 text-base leading-relaxed text-ink/70">
+            We are a women-led self help group from Village Ugrah, Post Kailashpur, run by{' '}
+            {siteConfig.govt.manager} and supported under {siteConfig.govt.scheme}. We started so
+            women here could earn a steady income without leaving home.
+          </p>
+          <Link href="/about" className="link-underline mt-8 self-start">
+            Read our story
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );

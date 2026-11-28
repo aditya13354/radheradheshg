@@ -60,7 +60,7 @@ export default function BulkOrdersPage() {
     <>
       <PageHero
         eyebrow="Wholesale &middot; Bulk &middot; OEM"
-        title="Partner With a Purpose-Driven Manufacturer"
+        title={<>Bulk, wholesale and <span className="italic text-maroon">private label.</span></>}
         subtitle="From small wholesale lots to large OEM production runs, we deliver premium handcrafted quality, on time — with a powerful social-impact story behind every piece."
       >
         <div className="flex flex-wrap justify-center gap-3">
@@ -88,22 +88,22 @@ export default function BulkOrdersPage() {
       <section className="section container-px">
         <SectionHeading
           eyebrow="What We Offer"
-          title="Manufacturing Built Around You"
+          title="What we can make for you"
           subtitle="Everything you need to source handcrafted clay products at scale, reliably."
         />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="rounded-2xl border border-ink/10 bg-white p-6 transition-colors duration-200 hover:border-gold/40 dark:border-gold/10 dark:bg-maroon-800"
+              className="rounded-2xl border border-ink/10 bg-white/40 p-6 transition-colors duration-200 hover:border-gold/40"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-maroon text-gold-200">
+              <span className="flex h-12 w-12 items-center justify-center bg-sand text-maroon">
                 <Icon className="h-6 w-6" />
               </span>
-              <h3 className="mt-5 font-display text-lg font-semibold text-ink dark:text-gold-100">
+              <h3 className="mt-5 font-display text-lg text-ink">
                 {title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/65 dark:text-ivory/65">
+              <p className="mt-2 text-sm leading-relaxed text-ink/65">
                 {text}
               </p>
             </div>
@@ -112,22 +112,22 @@ export default function BulkOrdersPage() {
       </section>
 
       {/* Audiences */}
-      <section className="section bg-white dark:bg-white/5">
+      <section className="section bg-white">
         <div className="container-px">
           <SectionHeading
             eyebrow="Who We Supply"
-            title="Trusted by Businesses of Every Size"
+            title="Who we supply"
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {audiences.map(({ icon: Icon, label }) => (
               <div
                 key={label}
-                className="flex flex-col items-center gap-4 rounded-2xl border border-ink/10 bg-ivory p-8 text-center dark:border-gold/10 dark:bg-maroon-800"
+                className="flex flex-col items-center gap-4 border border-ink/10 bg-ivory p-8 text-center"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-gradient text-maroon-900">
+                <span className="flex h-14 w-14 items-center justify-center bg-sand text-maroon">
                   <Icon className="h-6 w-6" />
                 </span>
-                <p className="text-sm font-semibold text-ink dark:text-gold-100">
+                <p className="text-sm text-ink">
                   {label}
                 </p>
               </div>
@@ -140,21 +140,21 @@ export default function BulkOrdersPage() {
       <section className="section container-px">
         <SectionHeading
           eyebrow="How It Works"
-          title="From Enquiry to Delivery in 4 Simple Steps"
+          title="From enquiry to dispatch"
         />
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <div
               key={step.title}
-              className="rounded-2xl border border-ink/10 bg-white p-6 dark:border-gold/10 dark:bg-maroon-800"
+              className="rounded-2xl border border-ink/10 bg-white/40 p-6"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-gradient font-display text-lg font-bold text-maroon-900">
+              <span className="flex h-11 w-11 items-center justify-center bg-sand font-display text-lg font-bold text-maroon">
                 {i + 1}
               </span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-ink dark:text-gold-100">
+              <h3 className="mt-4 font-display text-lg text-ink">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/65 dark:text-ivory/65">
+              <p className="mt-2 text-sm leading-relaxed text-ink/65">
                 {step.text}
               </p>
             </div>

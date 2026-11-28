@@ -2,11 +2,9 @@
 
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { products, collections } from '@/data/products';
+import { products } from '@/data/products';
 import { ProductCard } from '@/components/ui/ProductCard';
-import { CollectionCard } from '@/components/ui/CollectionCard';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { staggerContainer, viewportOnce } from '@/animations/variants';
+import { staggerContainer } from '@/animations/variants';
 import { cn } from '@/lib/utils';
 
 const filters = [
@@ -27,68 +25,46 @@ export function ProductsGrid() {
   );
 
   return (
-    <>
-      <section className="section container-px">
-        <SectionHeading
-          eyebrow="Featured Products"
-          title="Handcrafted, Not Manufactured"
-          subtitle="Explore our signature Karwas. We don't display prices online — message us on WhatsApp for retail, wholesale and bulk pricing tailored to you."
-        />
-
-        {/* Category filter */}
-        <div className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-x-visible sm:px-0">
-          {filters.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setFilter(cat)}
-              className={cn(
-                'shrink-0 rounded-full px-4 py-2 text-xs font-medium transition-all sm:px-5 sm:text-sm',
-                filter === cat
-                  ? 'bg-maroon-gradient text-ivory shadow-soft'
-                  : 'border border-maroon/15 text-ink/70 hover:border-maroon/40 dark:border-gold/20 dark:text-ivory/70',
-              )}
-            >
-              {cat}
-            </button>
-          ))}
+    <section className="container-px pb-24 sm:pb-32">
+      <div className="sticky top-16 z-30 -mx-5 border-b border-ink/15 bg-paper/95 px-5 backdrop-blur sm:top-[72px] sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+        <div className="flex gap-6 overflow-x-auto py-4 text-sm [scrollbar-width:none]">
+          {filters.map((cat) => {
+            const count = cat === 'All' ? products.length : products.filter((p) => p.category === cat).length;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setFilter(cat)}
+                aria-pressed={filter === cat}
+                className={cn(
+                  'shrink-0 whitespace-nowrap transition-colors',
+                  filter === cat ? 'text-ink underline decoration-maroon underline-offset-[10px]' : 'text-ink/50 hover:text-ink',
+                )}
+              >
+                {cat.replace(' Karwa', '')}
+                <sup className="ml-1 text-[10px] text-ink/40">{count}</sup>
+              </button>
+            );
+          })}
         </div>
+      </div>
 
-        <motion.div
-          key={filter}
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewportOnce}
-          className="mt-8 grid gap-5 sm:mt-10 sm:gap-8 md:grid-cols-2 xl:grid-cols-3"
-        >
-          {filtered.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </motion.div>
-      </section>
+      <motion.div
+        key={filter}
+        variants={staggerContainer}
+        initial="hidden"
+        animate="show"
+        className="mt-12 grid gap-x-6 gap-y-16 sm:grid-cols-2 xl:grid-cols-3"
+      >
+        {filtered.map((product) => (
+          <ProductCard key={product.slug} product={product} />
+        ))}
+      </motion.div>
 
-      <section className="section bg-white/50 dark:bg-white/5">
-        <div className="container-px">
-          <SectionHeading
-            eyebrow="All Collections"
-            title="Explore Every Collection"
-            subtitle="From festive Karwas to wedding return gifts — there's a handcrafted collection for every occasion."
-          />
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
-            className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
-          >
-            {collections.map((collection) => (
-              <CollectionCard key={collection.slug} collection={collection} />
-            ))}
-          </motion.div>
-        </div>
-      </section>
-    </>
+      <p className="mt-20 max-w-xl text-sm leading-relaxed text-ink/55">
+        We don&apos;t list prices online because they depend on design, finish and quantity. Every
+        design can be made in your colours &mdash; just tell us what you have in mind.
+      </p>
+    </section>
   );
 }

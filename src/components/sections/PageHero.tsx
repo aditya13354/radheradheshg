@@ -1,8 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
-import { fadeUp, staggerContainer } from '@/animations/variants';
 
 interface PageHeroProps {
   eyebrow?: string;
@@ -13,38 +9,19 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, title, subtitle, children }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-ivory pt-24 dark:bg-maroon-900 sm:pt-32">
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="show"
-        className="container-px relative pb-10 text-center sm:pb-16"
-      >
+    <section className="pt-28 sm:pt-36">
+      <div className="container-px">
         {eyebrow && (
-          <motion.span variants={fadeUp} className="eyebrow mb-5 justify-center">
-            {eyebrow}
-          </motion.span>
+          <div className="border-b border-ink/15 pb-4 text-[11px] uppercase tracking-[0.2em] text-ink/55">{eyebrow}</div>
         )}
-        <motion.h1
-          variants={fadeUp}
-          className="heading-xl mx-auto max-w-4xl font-semibold text-ink dark:text-gold-100"
-        >
-          {title}
-        </motion.h1>
-        {subtitle && (
-          <motion.p
-            variants={fadeUp}
-            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink/70 dark:text-ivory/70 sm:text-lg"
-          >
-            {subtitle}
-          </motion.p>
-        )}
-        {children && (
-          <motion.div variants={fadeUp} className="mt-8">
-            {children}
-          </motion.div>
-        )}
-      </motion.div>
+        <div className="grid gap-8 pb-4 pt-10 lg:grid-cols-12 lg:pt-14">
+          <h1 className="heading-xl text-ink lg:col-span-8">{title}</h1>
+          {subtitle && (
+            <p className="max-w-md self-end text-base leading-relaxed text-ink/65 lg:col-span-4">{subtitle}</p>
+          )}
+        </div>
+        {children && <div className="mt-8">{children}</div>}
+      </div>
     </section>
   );
 }
