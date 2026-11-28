@@ -37,7 +37,7 @@ export function Navbar() {
       )}
     >
       <nav className="container-px flex h-[var(--nav-h)] items-center justify-between gap-6" aria-label="Main">
-        <Link href="/" className="flex items-baseline gap-2.5" aria-label={`${siteConfig.name} — home`}>
+        <Link href="/" className="-my-2 flex items-baseline gap-2.5 py-2" aria-label={`${siteConfig.name} — home`}>
           <span className="font-display text-[1.65rem] leading-none tracking-[-0.01em] sm:text-[1.85rem]">Radhe Radhe</span>
           <span className={cn('hidden font-hindi text-[13px] sm:inline', open ? 'text-marigold' : 'text-maroon')}>
             स्वयं सहायता समूह
@@ -54,7 +54,7 @@ export function Navbar() {
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'relative rounded-full px-3.5 py-2 text-[15px] transition-colors duration-200',
-                    active ? 'text-ink' : 'text-ink/60 hover:text-ink',
+                    active ? 'text-ink' : 'text-ink/65 hover:text-ink',
                   )}
                 >
                   {link.label}
@@ -111,7 +111,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="flex h-[calc(100dvh-var(--nav-h))] flex-col overflow-y-auto bg-clay-dark text-paper lg:hidden"
+            className="flex h-[calc(100dvh-var(--nav-h))] flex-col overflow-y-auto overscroll-contain bg-clay-dark text-paper lg:hidden"
           >
             <ul className="container-px flex flex-col pt-4">
               {[...navLinks, { label: 'Contact', href: '/contact' }].map((link, i) => (
@@ -135,12 +135,12 @@ export function Navbar() {
                     >
                       {link.label}
                     </span>
-                    <span className="text-xs tabular-nums text-paper/35">0{i + 1}</span>
+                    <span className="text-xs tabular-nums text-paper/60">0{i + 1}</span>
                   </Link>
                 </motion.li>
               ))}
             </ul>
-            <div className="container-px mt-auto pb-10 pt-10">
+            <div className="container-px mt-auto pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-10">
               <a
                 href={whatsappLink(waMessages.catalogue)}
                 target="_blank"
@@ -149,7 +149,7 @@ export function Navbar() {
               >
                 Ask for the catalogue on WhatsApp
               </a>
-              <p className="mt-4 text-center text-sm text-paper/55">
+              <p className="mt-4 text-center text-sm text-paper/60">
                 or call{' '}
                 <a href={`tel:+91${siteConfig.phones[0]}`} className="text-paper underline underline-offset-4">
                   +91 {siteConfig.phones[0]}

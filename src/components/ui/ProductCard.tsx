@@ -53,9 +53,9 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="mt-5">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-display text-[1.75rem] leading-tight text-ink">{product.name}</h3>
-            {product.nameHindi && <p className="shrink-0 font-hindi text-sm text-ink/45">{product.nameHindi}</p>}
+            {product.nameHindi && <p className="shrink-0 font-hindi text-sm text-ink/65">{product.nameHindi}</p>}
           </div>
-          <p className="mt-2 text-[15px] leading-relaxed text-ink/60">{product.tagline}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink/65">{product.tagline}</p>
         </div>
         <a
           href={whatsappLink(waMessages.product(product.name))}

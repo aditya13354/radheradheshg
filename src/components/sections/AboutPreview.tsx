@@ -29,7 +29,7 @@ export function AboutPreview() {
                   className="object-cover"
                 />
               </Reveal>
-              <p className="border-l border-maroon/40 pl-3 text-xs leading-relaxed text-ink/55 sm:text-[13px]">
+              <p className="border-l border-maroon/40 pl-3 text-xs leading-relaxed text-ink/65 sm:text-[13px]">
                 At the district NRLM exhibition, where our Karwas were presented to visiting officials.
               </p>
             </div>

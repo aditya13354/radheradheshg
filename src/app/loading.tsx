@@ -6,7 +6,7 @@ export default function Loading() {
         <span className="relative block h-px w-24 overflow-hidden bg-ink/10">
           <span className="absolute inset-y-0 left-0 w-1/3 animate-pulse bg-maroon" />
         </span>
-        <p className="text-xs uppercase tracking-[0.2em] text-ink/45">Crafting your experience…</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-ink/65">Crafting your experience…</p>
       </div>
     </div>
   );

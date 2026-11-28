@@ -45,7 +45,7 @@ export function Testimonials() {
                 <p className="text-sm font-semibold text-maroon dark:text-gold-100">
                   {t.name}
                 </p>
-                <p className="text-xs text-ink/60 dark:text-ivory/60">
+                <p className="text-xs text-ink/65 dark:text-ivory/60">
                   {t.role} &middot; {t.location}
                 </p>
               </div>

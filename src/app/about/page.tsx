@@ -91,7 +91,7 @@ export default function AboutPage() {
             {journey.map((item, i) => (
               <Reveal as="li" key={item.year} delay={i * 0.08} className="relative border-t border-ink/20 pt-8">
                 <span className="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full bg-maroon" aria-hidden />
-                <span className="text-xs tabular-nums text-ink/45">0{i + 1}</span>
+                <span className="text-xs tabular-nums text-ink/65">0{i + 1}</span>
                 <h3 className="mt-3 font-display text-3xl leading-tight text-ink">{item.year}</h3>
                 <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/65">{item.text}</p>
               </Reveal>
@@ -107,9 +107,9 @@ export default function AboutPage() {
           <div className="hairline-grid mt-16 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
             {values.map(({ title, text }, i) => (
               <div key={title} className="py-8 sm:p-8">
-                <span className="font-display text-xl italic text-maroon/70">0{i + 1}</span>
+                <span className="font-display text-xl italic text-maroon">0{i + 1}</span>
                 <h3 className="mt-8 font-display text-3xl text-ink">{title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink/60">{text}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink/65">{text}</p>
               </div>
             ))}
           </div>
@@ -127,7 +127,7 @@ export default function AboutPage() {
             </p>
           </Reveal>
           <Reveal delay={0.08} className="flex flex-col rounded-[1.75rem] bg-clay p-8 text-paper sm:p-12">
-            <h3 className="eyebrow text-paper/55">Our Mission</h3>
+            <h3 className="eyebrow text-paper/60">Our Mission</h3>
             <p className="mt-10 font-display text-3xl leading-[1.15] sm:text-4xl">
               To transform traditional craftsmanship into sustainable
               livelihoods — <span className="italic text-marigold">one handcrafted piece, one empowered family at a

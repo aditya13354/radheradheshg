@@ -18,11 +18,13 @@ interface LightboxProps {
   title?: string;
 }
 
-/** Accessible full-screen photo viewer with keyboard, thumbnail and swipe-free click navigation. */
+/** Accessible full-screen photo viewer with keyboard, swipe, arrow and thumbnail navigation. */
 export function Lightbox({ images, index, onIndexChange, title }: LightboxProps) {
   const open = index !== null && images.length > 0;
   const current = open ? index % images.length : 0;
   const closeRef = useRef<HTMLButtonElement>(null);
+  // A swipe ends with a click on the backdrop; this flag stops that click from closing the viewer.
+  const swiped = useRef(false);
   const multiple = images.length > 1;
 
   const close = useCallback(() => onIndexChange(null), [onIndexChange]);
@@ -60,14 +62,20 @@ export function Lightbox({ images, index, onIndexChange, title }: LightboxProps)
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          onClick={close}
-          className="fixed inset-0 z-[90] flex flex-col bg-clay-dark text-paper"
+          onClick={() => {
+            if (swiped.current) {
+              swiped.current = false;
+              return;
+            }
+            close();
+          }}
+          className="fixed inset-0 z-[90] flex flex-col overscroll-contain bg-clay-dark pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-paper"
         >
           <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
             <p className="truncate text-sm text-paper/70">
               {title && <span className="text-paper">{title}</span>}
               {multiple && (
-                <span className="ml-3 tabular-nums text-paper/50">
+                <span className="ml-3 tabular-nums text-paper/60">
                   {current + 1} / {images.length}
                 </span>
               )}
@@ -83,14 +91,27 @@ export function Lightbox({ images, index, onIndexChange, title }: LightboxProps)
             </button>
           </div>
 
-          <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20">
+          <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-20">
             <motion.div
               key={current}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative h-full w-full max-w-5xl"
+              drag={multiple ? 'x' : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.5}
+              onDragStart={() => {
+                swiped.current = true;
+              }}
+              onDragEnd={(_, info) => {
+                setTimeout(() => {
+                  swiped.current = false;
+                }, 0);
+                if (info.offset.x < -60 || info.velocity.x < -500) go(1);
+                else if (info.offset.x > 60 || info.velocity.x > 500) go(-1);
+              }}
+              className="relative h-full w-full max-w-5xl cursor-grab select-none active:cursor-grabbing [&_img]:pointer-events-none"
             >
               <SmartImage src={images[current].src} alt={images[current].alt} fill sizes="90vw" className="object-contain" />
             </motion.div>
@@ -104,7 +125,7 @@ export function Lightbox({ images, index, onIndexChange, title }: LightboxProps)
                     go(-1);
                   }}
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-paper/10 backdrop-blur transition-colors hover:bg-paper hover:text-ink sm:left-6"
+                  className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-paper/10 backdrop-blur transition-colors hover:bg-paper hover:text-ink sm:left-6 sm:flex"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -115,7 +136,7 @@ export function Lightbox({ images, index, onIndexChange, title }: LightboxProps)
                     go(1);
                   }}
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-paper/10 backdrop-blur transition-colors hover:bg-paper hover:text-ink sm:right-6"
+                  className="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-paper/10 backdrop-blur transition-colors hover:bg-paper hover:text-ink sm:right-6 sm:flex"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -135,7 +156,7 @@ export function Lightbox({ images, index, onIndexChange, title }: LightboxProps)
                     aria-label={`Show photo ${i + 1}`}
                     aria-current={i === current}
                     className={cn(
-                      'relative h-14 w-14 shrink-0 overflow-hidden rounded-lg transition-opacity',
+                      'relative h-12 w-12 shrink-0 overflow-hidden rounded-lg transition-opacity sm:h-14 sm:w-14',
                       i === current ? 'opacity-100 ring-2 ring-paper' : 'opacity-45 hover:opacity-80',
                     )}
                   >

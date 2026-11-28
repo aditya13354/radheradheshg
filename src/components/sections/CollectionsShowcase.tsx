@@ -14,15 +14,19 @@ export function CollectionsShowcase() {
             Six families of Karwa, <span className="italic text-maroon">one pair of hands each.</span>
           </h2>
         </Reveal>
-        <Link href="/products" className="link-underline shrink-0 md:mb-3">
+        <Link href="/products" className="link-underline shrink-0 self-start md:mb-3 md:self-auto">
           See all 16 designs
           <ArrowRight className="arrow h-4 w-4" />
         </Link>
       </div>
 
-      <ul className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 sm:gap-y-14 lg:mt-20 lg:grid-cols-3">
+      <Reveal>
+      <ul
+        aria-label="Karwa collections"
+        className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-14 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-x-5 sm:gap-y-14 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-20 lg:grid-cols-3"
+      >
         {collections.map((c, i) => (
-          <Reveal as="li" key={c.slug} delay={(i % 3) * 0.08}>
+          <li key={c.slug} className="w-[82%] shrink-0 snap-start sm:w-auto">
             <Link href="/products" className="group block">
               <div className="media aspect-[4/5]">
                 <SmartImage
@@ -40,18 +44,19 @@ export function CollectionsShowcase() {
                 </span>
               </div>
               <div className="mt-5 flex gap-4">
-                <span className="pt-1.5 text-xs tabular-nums text-ink/40">0{i + 1}</span>
+                <span className="pt-1.5 text-xs tabular-nums text-ink/65">0{i + 1}</span>
                 <div>
                   <h3 className="font-display text-[1.75rem] leading-tight text-ink transition-colors duration-300 group-hover:text-maroon">
                     {c.name}
                   </h3>
-                  <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-ink/60">{c.description}</p>
+                  <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-ink/65">{c.description}</p>
                 </div>
               </div>
             </Link>
-          </Reveal>
+          </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   );
 }

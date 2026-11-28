@@ -21,6 +21,8 @@ html {
 
 body {
   background-color: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -50,6 +52,10 @@ body::before {
   p {
     text-wrap: pretty;
   }
+  a,
+  button {
+    touch-action: manipulation;
+  }
   :focus-visible {
     outline: 2px solid #9e2b1f;
     outline-offset: 3px;
@@ -63,12 +69,12 @@ body::before {
   }
 
   .section {
-    @apply py-20 sm:py-28 lg:py-36;
+    @apply py-16 sm:py-28 lg:py-36;
   }
 
   /* Small label above headings */
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-ink/55;
+    @apply inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-ink/65;
   }
   .eyebrow::before {
     content: '';
@@ -108,7 +114,7 @@ body::before {
   }
 
   .btn {
-    @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-medium transition-[background-color,color,border-color,transform] duration-300 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 rounded-full px-6 text-center text-[15px] font-medium transition-[background-color,color,border-color,transform] duration-300 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
   .btn-primary {
@@ -142,11 +148,21 @@ body::before {
   }
 
   .link-underline {
-    @apply relative inline-flex items-center gap-2 text-[15px] font-medium text-ink after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:bg-current after:transition-transform after:duration-500 after:ease-out hover:after:origin-left hover:after:scale-x-0;
+    @apply before:absolute before:-inset-x-2 before:-inset-y-3 before:content-[''] relative inline-flex items-center gap-2 text-[15px] font-medium text-ink after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:bg-current after:transition-transform after:duration-500 after:ease-out hover:after:origin-left hover:after:scale-x-0;
   }
 
   .chip {
     @apply inline-flex items-center gap-2 rounded-full border border-ink/15 px-3.5 py-1.5 text-xs font-medium text-ink/70;
+  }
+
+  /* Edge fade hinting that a horizontal row scrolls */
+  .fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 1.25rem, #000 calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 1.25rem, #000 calc(100% - 2.5rem), transparent 100%);
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 
   .no-scrollbar {

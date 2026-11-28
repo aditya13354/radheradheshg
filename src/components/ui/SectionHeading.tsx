@@ -22,7 +22,7 @@ export function SectionHeading({ eyebrow, title, subtitle, align = 'left', class
       )}
     >
       <div className={cn(split && 'lg:col-span-7')}>
-        {eyebrow && <span className={cn('eyebrow', light && 'text-paper/55')}>{eyebrow}</span>}
+        {eyebrow && <span className={cn('eyebrow', light && 'text-paper/60')}>{eyebrow}</span>}
         <h2 className={cn('heading-lg mt-5', light ? 'text-paper' : 'text-ink')}>{title}</h2>
       </div>
       {subtitle && (

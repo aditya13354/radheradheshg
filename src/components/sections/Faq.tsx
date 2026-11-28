@@ -45,7 +45,7 @@ export function Faq() {
                     <span
                       className={cn(
                         'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300',
-                        isOpen ? 'rotate-45 border-maroon bg-maroon text-paper' : 'border-ink/15 text-ink/60 group-hover:border-ink/40',
+                        isOpen ? 'rotate-45 border-maroon bg-maroon text-paper' : 'border-ink/15 text-ink/65 group-hover:border-ink/40',
                       )}
                     >
                       <Plus className="h-4 w-4" />

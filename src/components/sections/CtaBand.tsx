@@ -33,8 +33,8 @@ export function CtaBand({
             <h2 className={cn('max-w-3xl font-display leading-[1] tracking-[-0.015em]', compact ? 'text-4xl sm:text-5xl' : 'text-[2.6rem] sm:text-6xl lg:text-[4.25rem]')}>
               {heading}
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/75 sm:text-[17px]">{subheading}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/90 sm:text-[17px]">{subheading}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={whatsappLink(waMessages.pricing)}
                 target="_blank"
@@ -54,7 +54,7 @@ export function CtaBand({
           <div className="hidden justify-end lg:col-span-4 lg:flex">
             <figure className="rounded-2xl bg-paper p-3 text-center text-ink">
               <Image src="/images/qr-whatsapp.png" alt="QR code to chat with us on WhatsApp" width={136} height={136} className="rounded-lg" />
-              <figcaption className="mt-2 max-w-[136px] text-[11px] leading-snug text-ink/60">Scan to chat from your phone</figcaption>
+              <figcaption className="mt-2 max-w-[136px] text-[11px] leading-snug text-ink/65">Scan to chat from your phone</figcaption>
             </figure>
           </div>
         </div>

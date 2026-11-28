@@ -19,7 +19,7 @@ export function TrustBar() {
             className={`py-8 sm:py-10 ${i % 2 ? 'border-l border-ink/10 pl-5 sm:pl-8' : 'pr-5'} ${i < 2 ? 'border-b border-ink/10 lg:border-b-0' : ''} ${i === 2 ? 'lg:border-l lg:border-ink/10 lg:pl-8' : ''}`}
           >
             <dt className="font-display text-4xl leading-none text-ink sm:text-5xl">{f.k}</dt>
-            <dd className="mt-3 max-w-[15rem] text-sm leading-snug text-ink/60">{f.v}</dd>
+            <dd className="mt-3 max-w-[15rem] text-sm leading-snug text-ink/65">{f.v}</dd>
           </Reveal>
         ))}
       </dl>

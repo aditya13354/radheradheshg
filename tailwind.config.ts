@@ -2,6 +2,8 @@ import type { Config } from 'tailwindcss';
 
 const config: Config = {
   darkMode: 'class',
+  // Hover styles only apply to real pointers, so taps on phones never leave a stuck hover state
+  future: { hoverOnlyWhenSupported: true },
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {

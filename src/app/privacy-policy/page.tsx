@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
-              <p className="text-sm text-ink/55">
+              <p className="text-sm text-ink/65">
                 Last updated: {new Date().toLocaleDateString('en-IN', {
                   year: 'numeric',
                   month: 'long',
@@ -78,7 +78,7 @@ export default function PrivacyPolicyPage() {
                     <li key={section.heading}>
                       <a
                         href={`#${slug(section.heading)}`}
-                        className="-ml-px block border-l border-transparent pl-4 text-ink/55 transition-colors hover:border-maroon hover:text-ink"
+                        className="-ml-px block border-l border-transparent pl-4 text-ink/65 transition-colors hover:border-maroon hover:text-ink"
                       >
                         {section.heading}
                       </a>
@@ -92,7 +92,7 @@ export default function PrivacyPolicyPage() {
           <div className="max-w-2xl lg:col-span-7 lg:col-start-5">
             {sections.map((section, i) => (
               <div key={section.heading} id={slug(section.heading)} className="border-t border-ink/15 py-10 first:border-t-0 first:pt-0">
-                <span className="text-xs tabular-nums text-ink/40">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-xs tabular-nums text-ink/65">{String(i + 1).padStart(2, '0')}</span>
                 <h2 className="mt-3 font-display text-3xl text-ink sm:text-4xl">
                   {section.heading}
                 </h2>

@@ -24,7 +24,7 @@ function StatCard({ stat }: { stat: ImpactStat }) {
         {formatted}
         {stat.suffix}
       </span>
-      <p className="mt-2 text-[10px] font-medium uppercase tracking-wide text-ink/60 dark:text-ivory/70 sm:mt-3 sm:text-sm">
+      <p className="mt-2 text-[10px] font-medium uppercase tracking-wide text-ink/65 dark:text-ivory/70 sm:mt-3 sm:text-sm">
         {stat.label}
       </p>
     </motion.div>

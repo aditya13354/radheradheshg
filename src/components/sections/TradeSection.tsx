@@ -21,7 +21,7 @@ export function TradeSection() {
       <div className="section container-px">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-5">
-            <span className="eyebrow text-paper/50">Trade &amp; bulk</span>
+            <span className="eyebrow text-paper/60">Trade &amp; bulk</span>
             <h2 className="heading-lg mt-5">
               Ordering for a shop, a wedding <span className="italic text-marigold">or a brand?</span>
             </h2>
@@ -51,7 +51,7 @@ export function TradeSection() {
                   className="group flex items-start justify-between gap-6 rounded-media border border-paper/10 bg-paper/[0.03] p-6 transition-colors duration-300 hover:border-paper/25 hover:bg-paper/[0.07] sm:p-8"
                 >
                   <div>
-                    <span className="text-xs tabular-nums text-paper/40">0{i + 1}</span>
+                    <span className="text-xs tabular-nums text-paper/60">0{i + 1}</span>
                     <h3 className="mt-3 font-display text-3xl leading-tight sm:text-[2.5rem]">{b.t}</h3>
                     <p className="mt-3 max-w-md text-[15px] leading-relaxed text-paper/60">{b.d}</p>
                   </div>

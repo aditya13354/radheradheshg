@@ -39,7 +39,7 @@ export function CraftProcess() {
               key={s.t}
               className="group grid grid-cols-[3.5rem_1fr] gap-4 border-t border-ink/15 py-9 last:border-b sm:grid-cols-[5rem_1fr] sm:py-12"
             >
-              <span className="font-display text-2xl italic leading-none text-maroon/70 sm:text-3xl">0{i + 1}</span>
+              <span className="font-display text-2xl italic leading-none text-maroon sm:text-3xl">0{i + 1}</span>
               <div>
                 <h3 className="font-display text-[2.25rem] leading-none text-ink sm:text-5xl">{s.t}</h3>
                 <p className="mt-4 max-w-md text-base leading-relaxed text-ink/65">{s.d}</p>

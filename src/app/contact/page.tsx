@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Phone, Mail, ArrowUpRight } from 'lucide-react';
+import { Phone, Mail, ArrowUpRight, MapPin } from 'lucide-react';
 import { PageHero } from '@/components/sections/PageHero';
 import { Reveal } from '@/components/ui/Reveal';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
@@ -36,7 +36,7 @@ const quickActions = [
 
 export default function ContactPage() {
   const { address, phones, email } = siteConfig;
-  const label = 'text-xs font-medium uppercase tracking-[0.16em] text-ink/45';
+  const label = 'text-xs font-medium uppercase tracking-[0.16em] text-ink/65';
   const value = 'font-display text-2xl leading-snug text-ink sm:text-[1.75rem]';
 
   return (
@@ -50,7 +50,7 @@ export default function ContactPage() {
       <section className="section container-px">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           {/* Contact info */}
-          <Reveal className="lg:col-span-6">
+          <Reveal className="order-2 lg:order-none lg:col-span-6">
             <h2 className="font-display text-4xl text-ink sm:text-5xl">{siteConfig.name}</h2>
             <p className="mt-2 font-hindi text-base text-maroon">{siteConfig.nameHindi}</p>
 
@@ -69,7 +69,7 @@ export default function ContactPage() {
                 <dt className={label}>Phone</dt>
                 <dd className="flex flex-col">
                   {phones.map((phone) => (
-                    <a key={phone} href={`tel:+91${phone}`} className={`${value} self-start transition-colors hover:text-maroon`}>
+                    <a key={phone} href={`tel:+91${phone}`} className={`${value} self-start py-1 transition-colors hover:text-maroon`}>
                       +91 {phone}
                     </a>
                   ))}
@@ -78,7 +78,7 @@ export default function ContactPage() {
               <div className="grid gap-2 border-b border-ink/15 py-7 sm:grid-cols-[10rem_1fr] sm:gap-6">
                 <dt className={label}>Email</dt>
                 <dd>
-                  <a href={mailLink()} className={`${value} break-all transition-colors hover:text-maroon`}>
+                  <a href={mailLink()} className={`${value} inline-block break-all py-1 transition-colors hover:text-maroon`}>
                     {email}
                   </a>
                 </dd>
@@ -90,11 +90,11 @@ export default function ContactPage() {
             </dl>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="chip transition-colors hover:border-ink hover:text-ink">
+              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="chip h-11 px-4 transition-colors hover:border-ink hover:text-ink">
                 Instagram
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="chip transition-colors hover:border-ink hover:text-ink">
+              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="chip h-11 px-4 transition-colors hover:border-ink hover:text-ink">
                 Facebook
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -109,8 +109,8 @@ export default function ContactPage() {
           </Reveal>
 
           {/* WhatsApp CTA + quick actions */}
-          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
-            <div className="rounded-[1.75rem] bg-clay p-8 text-paper sm:p-10 lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+          <Reveal delay={0.1} className="order-1 lg:order-none lg:col-span-5 lg:col-start-8">
+            <div className="rounded-[1.75rem] bg-clay p-6 text-paper sm:p-10 lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366]">
                 <WhatsAppIcon className="h-7 w-7 text-white" />
               </span>
@@ -129,18 +129,18 @@ export default function ContactPage() {
                 Chat on WhatsApp
               </a>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <a href={telLink()} className="btn-ghost-light focus-visible:ring-offset-clay">
+                <a href={telLink()} className="btn-ghost-light whitespace-nowrap !px-4 focus-visible:ring-offset-clay">
                   <Phone className="h-4 w-4" />
                   Call Now
                 </a>
-                <a href={mailLink()} className="btn-ghost-light focus-visible:ring-offset-clay">
+                <a href={mailLink()} className="btn-ghost-light whitespace-nowrap !px-4 focus-visible:ring-offset-clay">
                   <Mail className="h-4 w-4" />
                   Email Us
                 </a>
               </div>
 
               <div className="mt-10 border-t border-paper/15 pt-8">
-                <p className="text-xs font-medium uppercase tracking-[0.16em] text-paper/45">Quick Enquiries</p>
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-paper/60">Quick Enquiries</p>
                 <ul className="mt-3">
                   {quickActions.map((action) => (
                     <li key={action.label} className="border-b border-paper/10 last:border-b-0">
@@ -151,7 +151,7 @@ export default function ContactPage() {
                         className="group flex items-center justify-between gap-4 py-3.5 text-[15px] text-paper/80 transition-colors hover:text-paper"
                       >
                         {action.label}
-                        <ArrowUpRight className="arrow h-4 w-4 text-paper/40 group-hover:text-marigold" />
+                        <ArrowUpRight className="arrow h-4 w-4 text-paper/60 group-hover:text-marigold" />
                       </a>
                     </li>
                   ))}
@@ -162,7 +162,17 @@ export default function ContactPage() {
         </div>
 
         {/* Map */}
-        <Reveal className="media mt-20 aspect-[4/3] sm:aspect-[21/9]">
+        <Reveal className="mt-16 sm:mt-20">
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Kailashpur, Saharanpur, Uttar Pradesh 247001')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline mb-5"
+          >
+            <MapPin className="h-4 w-4" />
+            Open in Google Maps
+          </a>
+        <div className="media aspect-[4/3] sm:aspect-[21/9]">
           <iframe
             title="Radhe Radhe Self Help Group location"
             src="https://www.google.com/maps?q=Kailashpur,+Saharanpur,+Uttar+Pradesh+247001&output=embed"
@@ -171,6 +181,7 @@ export default function ContactPage() {
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
+        </div>
         </Reveal>
       </section>
     </>

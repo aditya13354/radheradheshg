@@ -85,9 +85,9 @@ export default function BulkOrdersPage() {
           <div className="hairline-grid mt-16 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
             {services.map(({ title, text }, i) => (
               <div key={title} className="py-8 sm:p-8 lg:p-10">
-                <span className="font-display text-xl italic text-maroon/70">0{i + 1}</span>
+                <span className="font-display text-xl italic text-maroon">0{i + 1}</span>
                 <h3 className="mt-10 font-display text-3xl text-ink">{title}</h3>
-                <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/60">{text}</p>
+                <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/65">{text}</p>
               </div>
             ))}
           </div>
@@ -108,7 +108,7 @@ export default function BulkOrdersPage() {
                 delay={i * 0.06}
                 className="flex items-baseline gap-6 border-t border-paper/15 py-6 last:border-b sm:py-8"
               >
-                <span className="text-xs tabular-nums text-paper/40">0{i + 1}</span>
+                <span className="text-xs tabular-nums text-paper/60">0{i + 1}</span>
                 <span className="font-display text-3xl leading-tight sm:text-5xl">{label}</span>
               </Reveal>
             ))}
@@ -123,7 +123,7 @@ export default function BulkOrdersPage() {
           {steps.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 0.08} className="relative border-t border-ink/20 pt-8">
               <span className="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full bg-maroon" aria-hidden />
-              <span className="text-xs tabular-nums text-ink/45">0{i + 1}</span>
+              <span className="text-xs tabular-nums text-ink/65">0{i + 1}</span>
               <h3 className="mt-3 font-display text-3xl leading-tight text-ink">{step.title}</h3>
               <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/65">{step.text}</p>
             </Reveal>

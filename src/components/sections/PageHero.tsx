@@ -13,8 +13,8 @@ export function PageHero({ eyebrow, title, subtitle, children }: PageHeroProps) 
     <section className="pt-[calc(var(--nav-h)+2.5rem)] sm:pt-[calc(var(--nav-h)+4rem)]">
       <div className="container-px">
         {eyebrow && (
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-ink/50">
-            <Link href="/" className="transition-colors hover:text-ink">Home</Link>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-ink/65">
+            <Link href="/" className="-my-3 py-3 transition-colors hover:text-ink">Home</Link>
             <span aria-hidden className="text-ink/25">/</span>
             <span className="text-ink/70" aria-current="page">{eyebrow}</span>
           </nav>
