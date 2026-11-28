@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Fraunces, DM_Sans, Noto_Sans_Devanagari } from 'next/font/google';
+import { Instrument_Serif, Hanken_Grotesk, Tiro_Devanagari_Hindi } from 'next/font/google';
 import '@/styles/globals.css';
 import { siteConfig } from '@/lib/site';
 import { Navbar } from '@/components/layout/Navbar';
@@ -7,24 +7,24 @@ import { Footer } from '@/components/layout/Footer';
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp';
 import { JsonLd } from '@/components/seo/JsonLd';
 
-const fraunces = Fraunces({
+const display = Instrument_Serif({
   subsets: ['latin'],
+  weight: '400',
   style: ['normal', 'italic'],
-  axes: ['opsz', 'SOFT'],
-  variable: '--font-fraunces',
+  variable: '--font-display',
   display: 'swap',
 });
 
-const dmSans = DM_Sans({
+const body = Hanken_Grotesk({
   subsets: ['latin'],
-  variable: '--font-dmsans',
+  variable: '--font-body',
   display: 'swap',
 });
 
-const notoDevanagari = Noto_Sans_Devanagari({
+const hindi = Tiro_Devanagari_Hindi({
   subsets: ['devanagari'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-noto-devanagari',
+  weight: '400',
+  variable: '--font-hindi',
   display: 'swap',
 });
 
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: '#F5EFE6',
+  themeColor: '#F7F2EA',
   width: 'device-width',
   initialScale: 1,
 };
@@ -120,12 +120,15 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${dmSans.variable} ${notoDevanagari.variable}`}
+      className={`${display.variable} ${body.variable} ${hindi.variable}`}
     >
-      <body className="font-body antialiased">
+      <body className="font-body text-[16px] antialiased">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">
+          Skip to content
+        </a>
         <JsonLd />
         <Navbar />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
         <FloatingWhatsApp />
       </body>

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { Heart, Sprout, Landmark, Eye, Gem, Sparkles, Users, Leaf } from 'lucide-react';
 import { PageHero } from '@/components/sections/PageHero';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
 import { CtaBand } from '@/components/sections/CtaBand';
+import { Reveal } from '@/components/ui/Reveal';
 import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { icon: Heart, title: 'Empowerment', text: 'We put dignity, income and independence into the hands of rural women.' },
-  { icon: Leaf, title: 'Sustainability', text: 'Natural clay and eco-friendly methods honour the earth we craft from.' },
-  { icon: Gem, title: 'Craftsmanship', text: 'Every piece is finished by hand with uncompromising attention to detail.' },
-  { icon: Sparkles, title: 'Authenticity', text: 'Genuine Indian tradition, never mass-produced imitation.' },
+  { title: 'Empowerment', text: 'We put dignity, income and independence into the hands of rural women.' },
+  { title: 'Sustainability', text: 'Natural clay and eco-friendly methods honour the earth we craft from.' },
+  { title: 'Craftsmanship', text: 'Every piece is finished by hand with uncompromising attention to detail.' },
+  { title: 'Authenticity', text: 'Genuine Indian tradition, never mass-produced imitation.' },
 ];
 
 const journey = [
@@ -46,9 +46,9 @@ export default function AboutPage() {
 
       {/* Who we are */}
       <section className="section container-px">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
-          <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden border border-ink/10">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-6">
+            <div className="media aspect-[4/5]">
               <SmartImage
                 src="/images/products/p1/1.jpg"
                 alt="A handcrafted Radhe Radhe Karwa on a festive Karwa Chauth thali"
@@ -57,113 +57,83 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-          </div>
-          <div>
+          </Reveal>
+          <Reveal className="lg:col-span-5 lg:col-start-8" delay={0.1}>
             <SectionHeading
               align="left"
               eyebrow="Who We Are"
               title="More than a craft — a community"
               subtitle="Radhe Radhe Self Help Group is a collective of skilled rural women who handcraft premium clay Karwas, festive décor and customised handicrafts."
             />
-            <p className="mt-5 text-base leading-relaxed text-ink/70">
-              Founded in the heart of Village Ugrah, Post Kailashpur, District
-              Saharanpur, our group was created with one purpose — to give rural
-              women a livelihood without leaving their homes and families
-              behind. Today, our artisans transform humble clay into beautiful,
-              meaningful creations that reach homes and businesses across India.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-ink/70">
-              Operated by {siteConfig.govt.manager} and supported under the{' '}
-              {siteConfig.govt.scheme} mission, we blend timeless tradition with
-              a modern commitment to quality, reliability and social impact.
-            </p>
-          </div>
+            <div className="mt-8 space-y-5 border-t border-ink/15 pt-8 text-base leading-relaxed text-ink/70">
+              <p>
+                Founded in the heart of Village Ugrah, Post Kailashpur, District
+                Saharanpur, our group was created with one purpose — to give rural
+                women a livelihood without leaving their homes and families
+                behind. Today, our artisans transform humble clay into beautiful,
+                meaningful creations that reach homes and businesses across India.
+              </p>
+              <p>
+                Operated by {siteConfig.govt.manager} and supported under the{' '}
+                {siteConfig.govt.scheme} mission, we blend timeless tradition with
+                a modern commitment to quality, reliability and social impact.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Journey */}
-      <section className="section bg-white">
+      <section className="section bg-sand/70">
         <div className="container-px">
-          <SectionHeading
-            eyebrow="Our Journey"
-            title="How we got here"
-            
-          />
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading eyebrow="Our Journey" title="How we got here" />
+          <ol className="mt-16 grid gap-10 md:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
             {journey.map((item, i) => (
-              <div
-                key={item.year}
-                className="relative border border-ink/10 bg-ivory p-6"
-              >
-                <span className="flex h-11 w-11 items-center justify-center bg-sand font-display text-lg font-bold text-maroon">
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 font-display text-lg text-ink">
-                  {item.year}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/65">
-                  {item.text}
-                </p>
-              </div>
+              <Reveal as="li" key={item.year} delay={i * 0.08} className="relative border-t border-ink/20 pt-8">
+                <span className="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full bg-maroon" aria-hidden />
+                <span className="text-xs tabular-nums text-ink/45">0{i + 1}</span>
+                <h3 className="mt-3 font-display text-3xl leading-tight text-ink">{item.year}</h3>
+                <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/65">{item.text}</p>
+              </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* Values */}
       <section className="section container-px">
-        <SectionHeading
-          eyebrow="Our Values"
-          title="What we stand for"
-        />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map(({ icon: Icon, title, text }) => (
-            <div
-              key={title}
-              className="rounded-2xl border border-ink/10 bg-white/40 p-6 text-center"
-            >
-              <span className="mx-auto flex h-14 w-14 items-center justify-center bg-sand text-maroon">
-                <Icon className="h-6 w-6" />
-              </span>
-              <h3 className="mt-5 font-display text-lg text-ink">
-                {title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/65">
-                {text}
-              </p>
-            </div>
-          ))}
-        </div>
+        <SectionHeading eyebrow="Our Values" title="What we stand for" />
+        <Reveal>
+          <div className="hairline-grid mt-16 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+            {values.map(({ title, text }, i) => (
+              <div key={title} className="py-8 sm:p-8">
+                <span className="font-display text-xl italic text-maroon/70">0{i + 1}</span>
+                <h3 className="mt-8 font-display text-3xl text-ink">{title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink/60">{text}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
-      {/* Vision & Mission mini */}
-      <section className="container-px pb-8">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-gold/20 bg-gold/5 p-8">
-            <span className="flex h-12 w-12 items-center justify-center bg-sand text-maroon">
-              <Eye className="h-6 w-6" />
-            </span>
-            <h3 className="mt-5 font-display text-2xl text-ink">
-              Our Vision
-            </h3>
-            <p className="mt-3 text-base leading-relaxed text-ink/70">
+      {/* Vision & Mission */}
+      <section className="container-px">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Reveal className="flex flex-col rounded-[1.75rem] bg-sand p-8 sm:p-12">
+            <h3 className="eyebrow">Our Vision</h3>
+            <p className="mt-10 font-display text-3xl leading-[1.15] text-ink sm:text-4xl">
               To bring India&apos;s handmade heritage into every home while making
               rural women self-reliant, respected and financially independent.
             </p>
-          </div>
-          <div className="rounded-2xl border border-maroon/20 bg-maroon/5 p-8">
-            <span className="flex h-12 w-12 items-center justify-center bg-sand text-maroon">
-              <Landmark className="h-6 w-6" />
-            </span>
-            <h3 className="mt-5 font-display text-2xl text-ink">
-              Our Mission
-            </h3>
-            <p className="mt-3 text-base leading-relaxed text-ink/70">
+          </Reveal>
+          <Reveal delay={0.08} className="flex flex-col rounded-[1.75rem] bg-clay p-8 text-paper sm:p-12">
+            <h3 className="eyebrow text-paper/55">Our Mission</h3>
+            <p className="mt-10 font-display text-3xl leading-[1.15] sm:text-4xl">
               To transform traditional craftsmanship into sustainable
-              livelihoods — one handcrafted piece, one empowered family at a
-              time.
+              livelihoods — <span className="italic text-marigold">one handcrafted piece, one empowered family at a
+              time.</span>
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 

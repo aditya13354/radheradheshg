@@ -1,22 +1,11 @@
 import type { Metadata } from 'next';
-import {
-  Factory,
-  Tag,
-  Palette,
-  PackageCheck,
-  Truck,
-  BadgeIndianRupee,
-  Store,
-  Building2,
-  Gift,
-  Globe2,
-} from 'lucide-react';
 import { PageHero } from '@/components/sections/PageHero';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { whatsappLink, waMessages, telLink } from '@/lib/whatsapp';
-import { Phone } from 'lucide-react';
+import { ArrowUpRight, Phone } from 'lucide-react';
+import { Reveal } from '@/components/ui/Reveal';
 
 export const metadata: Metadata = {
   title: 'Bulk Orders, Wholesale & OEM | Clay Karwa Manufacturer India',
@@ -33,19 +22,19 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { icon: Factory, title: 'OEM Manufacturing', text: 'End-to-end production built to your specifications and volumes.' },
-  { icon: Tag, title: 'Private Label', text: 'Your brand identity on every handcrafted product.' },
-  { icon: Palette, title: 'Custom Design', text: 'Bespoke motifs, colours, shapes and finishes.' },
-  { icon: PackageCheck, title: 'Safe Packaging', text: 'Multi-layer protective packaging for damage-free transit.' },
-  { icon: Truck, title: 'Pan-India Delivery', text: 'Reliable, on-time delivery across the country.' },
-  { icon: BadgeIndianRupee, title: 'Factory-Direct Pricing', text: 'Competitive wholesale rates, straight from the artisans.' },
+  { title: 'OEM Manufacturing', text: 'End-to-end production built to your specifications and volumes.' },
+  { title: 'Private Label', text: 'Your brand identity on every handcrafted product.' },
+  { title: 'Custom Design', text: 'Bespoke motifs, colours, shapes and finishes.' },
+  { title: 'Safe Packaging', text: 'Multi-layer protective packaging for damage-free transit.' },
+  { title: 'Pan-India Delivery', text: 'Reliable, on-time delivery across the country.' },
+  { title: 'Factory-Direct Pricing', text: 'Competitive wholesale rates, straight from the artisans.' },
 ];
 
 const audiences = [
-  { icon: Store, label: 'Retail Stores & Gift Shops' },
-  { icon: Building2, label: 'Corporates & Offices' },
-  { icon: Gift, label: 'Wedding & Event Planners' },
-  { icon: Globe2, label: 'Export & International Buyers' },
+  { label: 'Retail Stores & Gift Shops' },
+  { label: 'Corporates & Offices' },
+  { label: 'Wedding & Event Planners' },
+  { label: 'Export & International Buyers' },
 ];
 
 const steps = [
@@ -63,7 +52,7 @@ export default function BulkOrdersPage() {
         title={<>Bulk, wholesale and <span className="italic text-maroon">private label.</span></>}
         subtitle="From small wholesale lots to large OEM production runs, we deliver premium handcrafted quality, on time — with a powerful social-impact story behind every piece."
       >
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap gap-3">
           <a
             href={whatsappLink(waMessages.bulk)}
             target="_blank"
@@ -77,7 +66,7 @@ export default function BulkOrdersPage() {
             href={whatsappLink(waMessages.wholesale)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold"
+            className="btn-outline"
           >
             Get Wholesale Pricing
           </a>
@@ -87,81 +76,61 @@ export default function BulkOrdersPage() {
       {/* Services */}
       <section className="section container-px">
         <SectionHeading
+          split
           eyebrow="What We Offer"
           title="What we can make for you"
           subtitle="Everything you need to source handcrafted clay products at scale, reliably."
         />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ icon: Icon, title, text }) => (
-            <div
-              key={title}
-              className="rounded-2xl border border-ink/10 bg-white/40 p-6 transition-colors duration-200 hover:border-gold/40"
-            >
-              <span className="flex h-12 w-12 items-center justify-center bg-sand text-maroon">
-                <Icon className="h-6 w-6" />
-              </span>
-              <h3 className="mt-5 font-display text-lg text-ink">
-                {title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/65">
-                {text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Audiences */}
-      <section className="section bg-white">
-        <div className="container-px">
-          <SectionHeading
-            eyebrow="Who We Supply"
-            title="Who we supply"
-          />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {audiences.map(({ icon: Icon, label }) => (
-              <div
-                key={label}
-                className="flex flex-col items-center gap-4 border border-ink/10 bg-ivory p-8 text-center"
-              >
-                <span className="flex h-14 w-14 items-center justify-center bg-sand text-maroon">
-                  <Icon className="h-6 w-6" />
-                </span>
-                <p className="text-sm text-ink">
-                  {label}
-                </p>
+        <Reveal>
+          <div className="hairline-grid mt-16 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+            {services.map(({ title, text }, i) => (
+              <div key={title} className="py-8 sm:p-8 lg:p-10">
+                <span className="font-display text-xl italic text-maroon/70">0{i + 1}</span>
+                <h3 className="mt-10 font-display text-3xl text-ink">{title}</h3>
+                <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/60">{text}</p>
               </div>
             ))}
           </div>
+        </Reveal>
+      </section>
+
+      {/* Audiences */}
+      <section className="section bg-clay text-paper">
+        <div className="container-px grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <SectionHeading light eyebrow="Who We Supply" title="Who we supply" />
+          </div>
+          <ul className="lg:col-span-7 lg:col-start-6">
+            {audiences.map(({ label }, i) => (
+              <Reveal
+                as="li"
+                key={label}
+                delay={i * 0.06}
+                className="flex items-baseline gap-6 border-t border-paper/15 py-6 last:border-b sm:py-8"
+              >
+                <span className="text-xs tabular-nums text-paper/40">0{i + 1}</span>
+                <span className="font-display text-3xl leading-tight sm:text-5xl">{label}</span>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Process */}
       <section className="section container-px">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="From enquiry to dispatch"
-        />
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading eyebrow="How It Works" title="From enquiry to dispatch" />
+        <ol className="mt-16 grid gap-10 md:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
           {steps.map((step, i) => (
-            <div
-              key={step.title}
-              className="rounded-2xl border border-ink/10 bg-white/40 p-6"
-            >
-              <span className="flex h-11 w-11 items-center justify-center bg-sand font-display text-lg font-bold text-maroon">
-                {i + 1}
-              </span>
-              <h3 className="mt-4 font-display text-lg text-ink">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/65">
-                {step.text}
-              </p>
-            </div>
+            <Reveal as="li" key={step.title} delay={i * 0.08} className="relative border-t border-ink/20 pt-8">
+              <span className="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full bg-maroon" aria-hidden />
+              <span className="text-xs tabular-nums text-ink/45">0{i + 1}</span>
+              <h3 className="mt-3 font-display text-3xl leading-tight text-ink">{step.title}</h3>
+              <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-ink/65">{step.text}</p>
+            </Reveal>
           ))}
-        </div>
+        </ol>
 
-        <div className="mt-12 flex flex-wrap justify-center gap-3">
+        <div className="mt-16 flex flex-wrap gap-3">
           <a
             href={whatsappLink(waMessages.bulk)}
             target="_blank"
@@ -170,6 +139,7 @@ export default function BulkOrdersPage() {
           >
             <WhatsAppIcon className="h-4 w-4" />
             Start Your Bulk Order
+            <ArrowUpRight className="arrow h-4 w-4" />
           </a>
           <a href={telLink()} className="btn-outline">
             <Phone className="h-4 w-4" />

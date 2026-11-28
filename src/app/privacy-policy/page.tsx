@@ -50,6 +50,8 @@ const sections = [
   },
 ];
 
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
 export default function PrivacyPolicyPage() {
   return (
     <>
@@ -60,36 +62,55 @@ export default function PrivacyPolicyPage() {
       />
 
       <section className="section container-px">
-        <div className="mx-auto max-w-3xl">
-          <p className="text-sm text-ink/60">
-            Last updated: {new Date().toLocaleDateString('en-IN', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </p>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <aside className="lg:col-span-3">
+            <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+              <p className="text-sm text-ink/55">
+                Last updated: {new Date().toLocaleDateString('en-IN', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </p>
+              <nav aria-label="On this page" className="mt-8 hidden lg:block">
+                <ol className="space-y-2.5 border-l border-ink/15 text-sm">
+                  {sections.map((section) => (
+                    <li key={section.heading}>
+                      <a
+                        href={`#${slug(section.heading)}`}
+                        className="-ml-px block border-l border-transparent pl-4 text-ink/55 transition-colors hover:border-maroon hover:text-ink"
+                      >
+                        {section.heading}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </div>
+          </aside>
 
-          <div className="mt-8 space-y-8">
-            {sections.map((section) => (
-              <div key={section.heading}>
-                <h2 className="font-display text-2xl text-maroon">
+          <div className="max-w-2xl lg:col-span-7 lg:col-start-5">
+            {sections.map((section, i) => (
+              <div key={section.heading} id={slug(section.heading)} className="border-t border-ink/15 py-10 first:border-t-0 first:pt-0">
+                <span className="text-xs tabular-nums text-ink/40">{String(i + 1).padStart(2, '0')}</span>
+                <h2 className="mt-3 font-display text-3xl text-ink sm:text-4xl">
                   {section.heading}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-ink/70">
+                <p className="mt-4 text-base leading-relaxed text-ink/70 sm:text-[17px]">
                   {section.body}
                 </p>
               </div>
             ))}
 
-            <div className="rounded-3xl border border-gold/20 bg-gold/5 p-6">
-              <h2 className="font-display text-2xl text-maroon">
+            <div className="mt-6 rounded-[1.75rem] bg-sand p-8 sm:p-10">
+              <h2 className="font-display text-3xl text-ink sm:text-4xl">
                 Contact Us
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink/70">
+              <p className="mt-4 text-base leading-relaxed text-ink/70">
                 For any questions about this Privacy Policy, please reach us at{' '}
                 <a
                   href={mailLink('Privacy Policy Enquiry')}
-                  className="font-medium text-terracotta hover:underline"
+                  className="font-medium text-maroon underline decoration-maroon/30 underline-offset-4 hover:decoration-maroon"
                 >
                   {siteConfig.email}
                 </a>{' '}

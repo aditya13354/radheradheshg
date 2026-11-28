@@ -1,4 +1,5 @@
 import { siteConfig } from '@/lib/site';
+import { Reveal } from '@/components/ui/Reveal';
 
 const facts = [
   { k: '16', v: 'signature designs, each painted by hand' },
@@ -9,16 +10,17 @@ const facts = [
 
 export function TrustBar() {
   return (
-    <section className="container-px pt-20 sm:pt-28">
-      <dl className="grid grid-cols-2 border-t border-ink/15 lg:grid-cols-4">
+    <section className="border-y border-ink/10 bg-sand/60">
+      <dl className="container-px grid grid-cols-2 lg:grid-cols-4">
         {facts.map((f, i) => (
-          <div
+          <Reveal
             key={f.k}
-            className={`border-b border-ink/15 py-6 pr-4 lg:border-b-0 lg:py-8 ${i % 2 ? 'pl-4 sm:pl-6' : ''} ${i > 0 ? 'lg:border-l lg:pl-6' : ''}`}
+            delay={i * 0.06}
+            className={`py-8 sm:py-10 ${i % 2 ? 'border-l border-ink/10 pl-5 sm:pl-8' : 'pr-5'} ${i < 2 ? 'border-b border-ink/10 lg:border-b-0' : ''} ${i === 2 ? 'lg:border-l lg:border-ink/10 lg:pl-8' : ''}`}
           >
-            <dt className="font-display text-3xl text-ink sm:text-4xl">{f.k}</dt>
-            <dd className="mt-2 max-w-[14rem] text-sm leading-snug text-ink/60">{f.v}</dd>
-          </div>
+            <dt className="font-display text-4xl leading-none text-ink sm:text-5xl">{f.k}</dt>
+            <dd className="mt-3 max-w-[15rem] text-sm leading-snug text-ink/60">{f.v}</dd>
+          </Reveal>
         ))}
       </dl>
     </section>

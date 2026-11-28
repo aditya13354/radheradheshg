@@ -6,7 +6,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Sindoor red — the single accent colour
+        // Sindoor red — the single accent on light surfaces
         maroon: {
           DEFAULT: '#9E2B1F',
           50: '#FBEFEC',
@@ -20,7 +20,7 @@ const config: Config = {
           800: '#46120C',
           900: '#2A0B07',
         },
-        // Muted ochre — used sparingly for hairlines and small details
+        // Muted brass — legacy detail colour
         gold: {
           DEFAULT: '#B8893B',
           50: '#FAF3E6',
@@ -34,25 +34,36 @@ const config: Config = {
           800: '#382810',
           900: '#1C1408',
         },
-        ivory: '#F5EFE6',
-        paper: '#F5EFE6',
-        sand: '#EAE0D1',
+        // Marigold — highlight used only on dark clay surfaces
+        marigold: '#E9A23B',
+        ivory: '#F7F2EA',
+        paper: '#F7F2EA',
+        sand: '#EEE5D7',
+        // Fired-clay dark surface, warmer than plain black
+        clay: {
+          DEFAULT: '#2A1A13',
+          light: '#3A251C',
+          dark: '#1D120D',
+        },
         terracotta: {
           DEFAULT: '#B5532F',
           light: '#D88A68',
           dark: '#8A3A1E',
         },
-        ink: '#1E1915',
+        ink: '#1F1712',
       },
       fontFamily: {
-        display: ['var(--font-fraunces)', 'Georgia', 'serif'],
-        body: ['var(--font-dmsans)', 'system-ui', 'sans-serif'],
-        hindi: ['var(--font-noto-devanagari)', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        hindi: ['var(--font-hindi)', 'serif'],
+      },
+      borderRadius: {
+        media: '1.25rem',
       },
       boxShadow: {
-        premium: '0 20px 40px -24px rgba(30, 25, 21, 0.35)',
+        premium: '0 24px 48px -28px rgba(31, 23, 18, 0.45)',
         gold: '0 8px 24px -12px rgba(184, 137, 59, 0.25)',
-        soft: '0 1px 0 rgba(30, 25, 21, 0.06)',
+        soft: '0 1px 0 rgba(31, 23, 18, 0.06)',
       },
       backgroundImage: {
         'gold-gradient': 'linear-gradient(0deg, #B8893B, #B8893B)',
@@ -60,6 +71,18 @@ const config: Config = {
       },
       letterSpacing: {
         tightest: '-0.035em',
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+      keyframes: {
+        pulseDot: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.35' },
+        },
+      },
+      animation: {
+        'pulse-dot': 'pulseDot 2.4s ease-in-out infinite',
       },
     },
   },

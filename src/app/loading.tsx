@@ -1,16 +1,12 @@
 export default function Loading() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-warm-radial dark:bg-maroon-900">
+    <div className="flex min-h-[100svh] items-center justify-center" role="status" aria-label="Loading">
       <div className="flex flex-col items-center gap-5">
-        <span className="relative flex h-16 items-center justify-center">
-          <span className="absolute inset-0 animate-ping rounded-2xl bg-gold/40" />
-          <span className="flex h-16 items-center justify-center rounded-2xl bg-maroon px-4 font-hindi text-lg font-bold text-gold-200">
-            राधे
-          </span>
+        <span className="font-hindi text-3xl text-maroon">राधे</span>
+        <span className="relative block h-px w-24 overflow-hidden bg-ink/10">
+          <span className="absolute inset-y-0 left-0 w-1/3 animate-pulse bg-maroon" />
         </span>
-        <p className="font-display text-sm tracking-widest text-maroon/70 dark:text-gold-100/70">
-          CRAFTING YOUR EXPERIENCE…
-        </p>
+        <p className="text-xs uppercase tracking-[0.2em] text-ink/45">Crafting your experience…</p>
       </div>
     </div>
   );

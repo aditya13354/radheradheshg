@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { Phone, Mail, MapPin, Clock, Instagram, Facebook } from 'lucide-react';
+import { Phone, Mail, ArrowUpRight } from 'lucide-react';
 import { PageHero } from '@/components/sections/PageHero';
-import { SmartImage } from '@/components/ui/SmartImage';
+import { Reveal } from '@/components/ui/Reveal';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 import { siteConfig } from '@/lib/site';
 import {
@@ -36,6 +36,8 @@ const quickActions = [
 
 export default function ContactPage() {
   const { address, phones, email } = siteConfig;
+  const label = 'text-xs font-medium uppercase tracking-[0.16em] text-ink/45';
+  const value = 'font-display text-2xl leading-snug text-ink sm:text-[1.75rem]';
 
   return (
     <>
@@ -46,130 +48,74 @@ export default function ContactPage() {
       />
 
       <section className="section container-px">
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           {/* Contact info */}
-          <div>
-            <div className="rounded-2xl border border-maroon/10 bg-white/70 p-5 sm:rounded-3xl sm:p-8">
-              <h2 className="font-display text-3xl text-maroon">
-                {siteConfig.name}
-              </h2>
-              <p className="mt-1 font-hindi text-sm text-terracotta">
-                {siteConfig.nameHindi}
-              </p>
+          <Reveal className="lg:col-span-6">
+            <h2 className="font-display text-4xl text-ink sm:text-5xl">{siteConfig.name}</h2>
+            <p className="mt-2 font-hindi text-base text-maroon">{siteConfig.nameHindi}</p>
 
-              <ul className="mt-8 space-y-6">
-                <li className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-gold/15 text-gold-600">
-                    <MapPin className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-maroon">
-                      Address
-                    </p>
-                    <p className="mt-1 text-sm text-ink/70">
-                      {address.line1}, {address.line2}
-                      <br />
-                      {address.district}, {address.state}
-                      <br />
-                      {address.country} &ndash; {address.pincode}
-                    </p>
-                  </div>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-gold/15 text-gold-600">
-                    <Phone className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-maroon">
-                      Phone
-                    </p>
-                    {phones.map((phone) => (
-                      <a
-                        key={phone}
-                        href={`tel:+91${phone}`}
-                        className="mt-1 block text-sm text-ink/70 hover:text-maroon"
-                      >
-                        +91 {phone}
-                      </a>
-                    ))}
-                  </div>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-gold/15 text-gold-600">
-                    <Mail className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-maroon">
-                      Email
-                    </p>
-                    <a
-                      href={mailLink()}
-                      className="mt-1 block text-sm text-ink/70 hover:text-maroon"
-                    >
-                      {email}
-                    </a>
-                  </div>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-gold/15 text-gold-600">
-                    <Clock className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-maroon">
-                      Working Hours
-                    </p>
-                    <p className="mt-1 text-sm text-ink/70">
-                      Mon &ndash; Sat: 9:00 AM &ndash; 7:00 PM
-                    </p>
-                  </div>
-                </li>
-              </ul>
-
-              <div className="mt-8 flex gap-3">
-                <a
-                  href={siteConfig.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-maroon/15 text-maroon hover:bg-maroon/5"
-                >
-                  <Instagram className="h-5 w-5" />
-                </a>
-                <a
-                  href={siteConfig.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-maroon/15 text-maroon hover:bg-maroon/5"
-                >
-                  <Facebook className="h-5 w-5" />
-                </a>
+            <dl className="mt-12 border-t border-ink/15">
+              <div className="grid gap-2 border-b border-ink/15 py-7 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt className={label}>Address</dt>
+                <dd className={value}>
+                  {address.line1}, {address.line2}
+                  <br />
+                  {address.district}, {address.state}
+                  <br />
+                  {address.country} &ndash; {address.pincode}
+                </dd>
               </div>
+              <div className="grid gap-2 border-b border-ink/15 py-7 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt className={label}>Phone</dt>
+                <dd className="flex flex-col">
+                  {phones.map((phone) => (
+                    <a key={phone} href={`tel:+91${phone}`} className={`${value} self-start transition-colors hover:text-maroon`}>
+                      +91 {phone}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+              <div className="grid gap-2 border-b border-ink/15 py-7 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt className={label}>Email</dt>
+                <dd>
+                  <a href={mailLink()} className={`${value} break-all transition-colors hover:text-maroon`}>
+                    {email}
+                  </a>
+                </dd>
+              </div>
+              <div className="grid gap-2 border-b border-ink/15 py-7 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt className={label}>Working Hours</dt>
+                <dd className={value}>Mon &ndash; Sat: 9:00 AM &ndash; 7:00 PM</dd>
+              </div>
+            </dl>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="chip transition-colors hover:border-ink hover:text-ink">
+                Instagram
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="chip transition-colors hover:border-ink hover:text-ink">
+                Facebook
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
 
-            <div className="mt-6 border border-gold/20 bg-gold/5 p-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
-                Government Supported
-              </p>
-              <p className="mt-1 text-sm text-ink/70">
+            <div className="mt-10 rounded-2xl bg-sand p-6">
+              <p className={label}>Government Supported</p>
+              <p className="mt-2 text-[15px] text-ink/75">
                 {siteConfig.govt.scheme} &middot; {siteConfig.govt.code}
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* WhatsApp CTA + quick actions */}
-          <div>
-            <div className="overflow-hidden bg-ink p-8 text-center text-ivory">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366]">
-                <WhatsAppIcon className="h-8 w-8 text-white" />
+          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
+            <div className="rounded-[1.75rem] bg-clay p-8 text-paper sm:p-10 lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366]">
+                <WhatsAppIcon className="h-7 w-7 text-white" />
               </span>
-              <h3 className="mt-5 font-display text-3xl">
-                Chat With Us Instantly
-              </h3>
-              <p className="mx-auto mt-3 max-w-md text-sm text-ivory/80">
+              <h3 className="mt-8 font-display text-4xl leading-tight sm:text-5xl">Chat With Us Instantly</h3>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-paper/70">
                 WhatsApp is the fastest way to reach us. Tap below to get pricing,
                 catalogues and answers in minutes.
               </p>
@@ -177,61 +123,55 @@ export default function ContactPage() {
                 href={whatsappLink(waMessages.general)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp mt-6"
+                className="btn mt-8 w-full bg-paper text-ink hover:bg-white focus-visible:ring-offset-clay"
               >
-                <WhatsAppIcon className="h-5 w-5" />
+                <WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />
                 Chat on WhatsApp
               </a>
-              <div className="mt-4 flex flex-wrap justify-center gap-3">
-                <a href={telLink()} className="btn-gold">
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <a href={telLink()} className="btn-ghost-light focus-visible:ring-offset-clay">
                   <Phone className="h-4 w-4" />
                   Call Now
                 </a>
-                <a
-                  href={mailLink()}
-                  className="btn-outline border-white/40 bg-white/10 text-ivory hover:border-white"
-                >
+                <a href={mailLink()} className="btn-ghost-light focus-visible:ring-offset-clay">
                   <Mail className="h-4 w-4" />
                   Email Us
                 </a>
               </div>
-            </div>
 
-            <div className="mt-6 border border-maroon/10 bg-white/70 p-6">
-              <p className="text-sm font-semibold text-maroon">
-                Quick Enquiries
-              </p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {quickActions.map((action) => (
-                  <a
-                    key={action.label}
-                    href={whatsappLink(action.message)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 border border-maroon/10 bg-ivory px-4 py-3 text-sm font-medium text-ink/80 transition-colors hover:border-gold/40"
-                  >
-                    <WhatsAppIcon className="h-4 w-4 flex-shrink-0 text-[#25D366]" />
-                    {action.label}
-                  </a>
-                ))}
+              <div className="mt-10 border-t border-paper/15 pt-8">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-paper/45">Quick Enquiries</p>
+                <ul className="mt-3">
+                  {quickActions.map((action) => (
+                    <li key={action.label} className="border-b border-paper/10 last:border-b-0">
+                      <a
+                        href={whatsappLink(action.message)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-between gap-4 py-3.5 text-[15px] text-paper/80 transition-colors hover:text-paper"
+                      >
+                        {action.label}
+                        <ArrowUpRight className="arrow h-4 w-4 text-paper/40 group-hover:text-marigold" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Map */}
-        <div className="mt-10 overflow-hidden border border-maroon/10">
-          <div className="relative aspect-[21/9] w-full bg-maroon-100/40">
-            <iframe
-              title="Radhe Radhe Self Help Group location"
-              src="https://www.google.com/maps?q=Kailashpur,+Saharanpur,+Uttar+Pradesh+247001&output=embed"
-              className="absolute inset-0 h-full w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
-        </div>
+        <Reveal className="media mt-20 aspect-[4/3] sm:aspect-[21/9]">
+          <iframe
+            title="Radhe Radhe Self Help Group location"
+            src="https://www.google.com/maps?q=Kailashpur,+Saharanpur,+Uttar+Pradesh+247001&output=embed"
+            className="absolute inset-0 h-full w-full border-0 [filter:sepia(0.15)_saturate(0.85)]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </Reveal>
       </section>
     </>
   );

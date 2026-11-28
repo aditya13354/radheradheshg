@@ -19,54 +19,86 @@ export function Navbar() {
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        scrolled || open ? 'border-b border-ink/10 bg-paper/90 backdrop-blur-md' : 'border-b border-transparent',
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,color] duration-500',
+        open
+          ? 'border-b border-transparent bg-clay-dark text-paper'
+          : scrolled
+            ? 'border-b border-ink/10 bg-paper/[0.94] text-ink backdrop-blur-xl backdrop-saturate-150'
+            : 'border-b border-transparent text-ink',
       )}
     >
-      <nav className="container-px flex h-16 items-center justify-between sm:h-[72px]" aria-label="Main">
-        <Link href="/" className="group flex items-baseline gap-2.5" aria-label={siteConfig.name}>
-          <span className="font-display text-xl tracking-tight text-ink sm:text-2xl">Radhe Radhe</span>
-          <span className="hidden font-hindi text-xs text-maroon sm:inline">स्वयं सहायता समूह</span>
+      <nav className="container-px flex h-[var(--nav-h)] items-center justify-between gap-6" aria-label="Main">
+        <Link href="/" className="flex items-baseline gap-2.5" aria-label={`${siteConfig.name} — home`}>
+          <span className="font-display text-[1.65rem] leading-none tracking-[-0.01em] sm:text-[1.85rem]">Radhe Radhe</span>
+          <span className={cn('hidden font-hindi text-[13px] sm:inline', open ? 'text-marigold' : 'text-maroon')}>
+            स्वयं सहायता समूह
+          </span>
         </Link>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
             const active = pathname.startsWith(link.href);
             return (
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative text-sm transition-colors',
+                    'relative rounded-full px-3.5 py-2 text-[15px] transition-colors duration-200',
                     active ? 'text-ink' : 'text-ink/60 hover:text-ink',
                   )}
                 >
                   {link.label}
-                  {active && <span className="absolute -bottom-1.5 left-0 h-px w-full bg-maroon" />}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute inset-x-3.5 -bottom-0.5 h-px bg-maroon"
+                      transition={{ type: 'spring', stiffness: 400, damping: 36 }}
+                    />
+                  )}
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
-          <Link href="/contact" className="btn-primary hidden !py-2.5 sm:inline-flex">
+        <div className="flex items-center gap-2">
+          <Link href="/contact" className={cn('btn-primary hidden !min-h-[2.75rem] !px-5 sm:inline-flex', open && 'invisible')}>
             Enquire
-            <ArrowUpRight className="h-4 w-4" />
+            <ArrowUpRight className="arrow h-4 w-4" />
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 items-center text-sm font-medium text-ink lg:hidden"
+            className="-mr-2 flex h-11 items-center gap-3 rounded-full px-2 text-[15px] font-medium lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {open ? 'Close' : 'Menu'}
+            <span className="hidden sm:inline">{open ? 'Close' : 'Menu'}</span>
+            <span className="relative block h-3 w-6" aria-hidden>
+              <span
+                className={cn(
+                  'absolute left-0 top-0 h-[1.5px] w-full bg-current transition-transform duration-300',
+                  open && 'translate-y-[5px] rotate-45',
+                )}
+              />
+              <span
+                className={cn(
+                  'absolute bottom-0 left-0 h-[1.5px] w-full bg-current transition-transform duration-300',
+                  open && '-translate-y-[5.5px] -rotate-45',
+                )}
+              />
+            </span>
           </button>
         </div>
       </nav>
@@ -74,33 +106,54 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="h-[calc(100dvh-64px)] bg-paper lg:hidden"
+            transition={{ duration: 0.25 }}
+            className="flex h-[calc(100dvh-var(--nav-h))] flex-col overflow-y-auto bg-clay-dark text-paper lg:hidden"
           >
-            <ul className="container-px flex flex-col pt-6">
+            <ul className="container-px flex flex-col pt-4">
               {[...navLinks, { label: 'Contact', href: '/contact' }].map((link, i) => (
-                <li key={link.href} className="border-b border-ink/10">
-                  <Link href={link.href} className="flex items-baseline justify-between py-5">
-                    <span className="font-display text-3xl text-ink">{link.label}</span>
-                    <span className="text-xs text-ink/40">0{i + 1}</span>
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.04 * i + 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className="border-b border-paper/10"
+                >
+                  <Link
+                    href={link.href}
+                    aria-current={pathname.startsWith(link.href) ? 'page' : undefined}
+                    className="flex items-baseline justify-between py-4"
+                  >
+                    <span
+                      className={cn(
+                        'font-display text-[2.5rem] leading-none',
+                        pathname.startsWith(link.href) ? 'italic text-marigold' : 'text-paper',
+                      )}
+                    >
+                      {link.label}
+                    </span>
+                    <span className="text-xs tabular-nums text-paper/35">0{i + 1}</span>
                   </Link>
-                </li>
+                </motion.li>
               ))}
             </ul>
-            <div className="container-px mt-8">
+            <div className="container-px mt-auto pb-10 pt-10">
               <a
                 href={whatsappLink(waMessages.catalogue)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp w-full"
+                className="btn w-full bg-paper text-ink hover:bg-white"
               >
                 Ask for the catalogue on WhatsApp
               </a>
-              <p className="mt-4 text-center text-sm text-ink/60">
-                or call <a href={`tel:+91${siteConfig.phones[0]}`} className="text-ink underline underline-offset-4">+91 {siteConfig.phones[0]}</a>
+              <p className="mt-4 text-center text-sm text-paper/55">
+                or call{' '}
+                <a href={`tel:+91${siteConfig.phones[0]}`} className="text-paper underline underline-offset-4">
+                  +91 {siteConfig.phones[0]}
+                </a>
               </p>
             </div>
           </motion.div>
