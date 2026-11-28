@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface SmartImageProps {
@@ -15,9 +15,12 @@ interface SmartImageProps {
   priority?: boolean;
 }
 
+const MAX_RETRIES = 2;
+
 /**
- * Wraps next/image with a graceful decorative fallback so the site looks
- * complete even before the real photographs are dropped into /public/images.
+ * Wraps next/image with a graceful decorative fallback. Failed loads (common on
+ * patchy mobile data) are retried a couple of times, and again when the device
+ * comes back online, before the placeholder is shown for good.
  */
 export function SmartImage({
   src,
@@ -29,7 +32,26 @@ export function SmartImage({
   sizes,
   priority,
 }: SmartImageProps) {
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (!error) return;
+    const retry = () => {
+      setError(false);
+      setAttempt((a) => a + 1);
+    };
+    window.addEventListener('online', retry);
+    return () => window.removeEventListener('online', retry);
+  }, [error]);
+
+  const handleError = () => {
+    if (attempt < MAX_RETRIES) {
+      setTimeout(() => setAttempt((a) => a + 1), 1500 * (attempt + 1));
+    } else {
+      setError(true);
+    }
+  };
 
   if (error) {
     return (
@@ -52,6 +74,7 @@ export function SmartImage({
 
   return (
     <Image
+      key={attempt}
       src={src}
       alt={alt}
       fill={fill}
@@ -59,7 +82,7 @@ export function SmartImage({
       height={fill ? undefined : height}
       sizes={sizes}
       priority={priority}
-      onError={() => setError(true)}
+      onError={handleError}
       className={className}
     />
   );
