@@ -11,11 +11,11 @@ export function CollectionsShowcase() {
         <Reveal>
           <span className="eyebrow">The collection</span>
           <h2 className="heading-lg mt-5 max-w-3xl text-ink">
-            Six families of Karwa, <span className="italic text-maroon">one pair of hands each.</span>
+            Karwas and diyas, <span className="italic text-maroon">one pair of hands each.</span>
           </h2>
         </Reveal>
         <Link href="/products" className="link-underline shrink-0 self-start md:mb-3 md:self-auto">
-          See all 16 designs
+          See all 21 designs
           <ArrowRight className="arrow h-4 w-4" />
         </Link>
       </div>

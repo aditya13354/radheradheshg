@@ -21,7 +21,7 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="The collection · 16 designs"
+        eyebrow="The collection · 21 designs"
         title={<>Karwas for the <span className="italic text-maroon">2027 season.</span></>}
         subtitle="Each design is shaped and painted by hand, so no two pieces are exactly alike. Tap any photo to see more angles."
       />

@@ -16,6 +16,9 @@ const categories: (GalleryCategory | 'All')[] = [
   'Swastik Karwa',
   'Designer Latkan',
   'Decorative',
+  'Wax Diya',
+  'Our Team',
+  'Workshop',
   'Our Events',
 ];
 

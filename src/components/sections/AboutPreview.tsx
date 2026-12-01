@@ -12,8 +12,8 @@ export function AboutPreview() {
           <div className="grid grid-cols-5 gap-3 sm:gap-5">
             <Reveal className="media col-span-3 aspect-[4/5]">
               <SmartImage
-                src="/images/events/event-2.jpg"
-                alt="Women artisans of the group presenting their Karwas at a government NRLM exhibition"
+                src="/images/team/workshop-painting.jpg"
+                alt="Women of the group painting clay cups and packing diyas on the workshop floor"
                 fill
                 sizes="(max-width: 1024px) 60vw, 35vw"
                 className="object-cover"
@@ -22,15 +22,15 @@ export function AboutPreview() {
             <div className="col-span-2 flex flex-col gap-4 pt-16 sm:pt-28">
               <Reveal delay={0.1} className="media aspect-square">
                 <SmartImage
-                  src="/images/events/event-4.jpg"
-                  alt="Visitors admiring the Karwa collection at the exhibition stall"
+                  src="/images/team/group-outside.jpg"
+                  alt="Members of the group holding their Karwas outside the centre in Village Ugrah"
                   fill
                   sizes="25vw"
                   className="object-cover"
                 />
               </Reveal>
               <p className="border-l border-maroon/40 pl-3 text-xs leading-relaxed text-ink/65 sm:text-[13px]">
-                At the district NRLM exhibition, where our Karwas were presented to visiting officials.
+                The women of Radhe Radhe outside our centre in Village Ugrah, and at work on the festive batch.
               </p>
             </div>
           </div>

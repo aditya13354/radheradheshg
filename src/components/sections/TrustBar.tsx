@@ -2,7 +2,7 @@ import { siteConfig } from '@/lib/site';
 import { Reveal } from '@/components/ui/Reveal';
 
 const facts = [
-  { k: '16', v: 'signature designs, each painted by hand' },
+  { k: '21', v: 'Karwa and diya designs, each finished by hand' },
   { k: '100%', v: 'natural clay, sun-dried and kiln-finished' },
   { k: 'NRLM', v: `registered women's collective under ${siteConfig.govt.scheme}` },
   { k: 'Pan-India', v: 'dispatch in multi-layer protective packing' },

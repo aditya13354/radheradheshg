@@ -3,6 +3,7 @@ import { PageHero } from '@/components/sections/PageHero';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
+import { TeamSection } from '@/components/sections/TeamSection';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { Reveal } from '@/components/ui/Reveal';
 import { siteConfig } from '@/lib/site';
@@ -50,8 +51,8 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-6">
             <div className="media aspect-[4/5]">
               <SmartImage
-                src="/images/products/p1/1.jpg"
-                alt="A handcrafted Radhe Radhe Karwa on a festive Karwa Chauth thali"
+                src="/images/team/leadership.jpg"
+                alt="Group leadership holding Karwas at the entrance of the Radhe Radhe centre in Village Ugrah"
                 fill
                 sizes="(max-width: 1024px) 90vw, 45vw"
                 className="object-cover"
@@ -82,6 +83,8 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
+
+      <TeamSection />
 
       {/* Journey */}
       <section className="section bg-sand/70">

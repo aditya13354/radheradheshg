@@ -32,3 +32,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw phone media (optimised copies live in public/; run scripts/optimize-media.sh)
+/Content

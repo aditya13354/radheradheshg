@@ -37,6 +37,9 @@ export type GalleryCategory =
   | 'Swastik Karwa'
   | 'Designer Latkan'
   | 'Decorative'
+  | 'Wax Diya'
+  | 'Our Team'
+  | 'Workshop'
   | 'Our Events';
 
 export interface Testimonial {
@@ -66,4 +69,12 @@ export interface Feature {
   title: string;
   description: string;
   icon: string;
+}
+
+export interface VideoClip {
+  src: string;
+  poster: string;
+  title: string;
+  caption: string;
+  orientation: 'portrait' | 'landscape';
 }

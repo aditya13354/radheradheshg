@@ -6,6 +6,7 @@ import { CtaBand } from '@/components/sections/CtaBand';
 import { whatsappLink, waMessages, telLink } from '@/lib/whatsapp';
 import { ArrowUpRight, Phone } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
+import { LazyVideo } from '@/components/ui/LazyVideo';
 
 export const metadata: Metadata = {
   title: 'Bulk Orders, Wholesale & OEM | Clay Karwa Manufacturer India',
@@ -72,6 +73,22 @@ export default function BulkOrdersPage() {
           </a>
         </div>
       </PageHero>
+
+      {/* Capacity, shown with real footage */}
+      <section className="container-px pt-16 sm:pt-20">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          <Reveal className="media aspect-[4/5]">
+            <LazyVideo src="/videos/diya-batch.mp4" poster="/videos/diya-batch.jpg" label="A day's batch of painted diyas drying" />
+          </Reveal>
+          <Reveal delay={0.06} className="media aspect-[4/5]">
+            <LazyVideo src="/videos/packing.mp4" poster="/videos/packing.jpg" label="Members tying sacks for dispatch" />
+          </Reveal>
+          <Reveal delay={0.12} className="media col-span-2 aspect-[16/10] lg:col-span-1 lg:aspect-[4/5]">
+            <LazyVideo src="/videos/stock.mp4" poster="/videos/stock.jpg" label="Wrapped festival stock in the store room" />
+          </Reveal>
+        </div>
+        <p className="mt-4 text-sm text-ink/65">Unedited clips from our workshop during the festive season.</p>
+      </section>
 
       {/* Services */}
       <section className="section container-px">

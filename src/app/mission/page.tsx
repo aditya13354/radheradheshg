@@ -73,8 +73,8 @@ export default function MissionPage() {
           <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
             <div className="media aspect-[4/5]">
               <SmartImage
-                src="/images/products/p16/1.jpg"
-                alt="Handcrafted Swastik Karwa with a lit diya on a festive brass thali"
+                src="/images/team/workshop-painting.jpg"
+                alt="Women of the group painting clay cups and packing diyas at the workshop"
                 fill
                 sizes="(max-width: 1024px) 90vw, 40vw"
                 className="object-cover"

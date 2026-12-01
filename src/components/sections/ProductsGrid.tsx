@@ -14,6 +14,7 @@ const filters = [
   'Swastik Karwa',
   'Designer Latkan Karwa',
   'Decorative Karwa',
+  'Wax Diya',
 ] as const;
 
 export function ProductsGrid() {

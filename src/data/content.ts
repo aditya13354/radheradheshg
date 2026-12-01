@@ -5,6 +5,7 @@ import type {
   ProcessStep,
   ImpactStat,
   GalleryItem,
+  VideoClip,
 } from '@/types';
 
 export const features: Feature[] = [
@@ -123,6 +124,26 @@ export const faqs: FaqItem[] = [
  * across every design family.
  */
 export const galleryItems: GalleryItem[] = [
+  { src: '/images/team/group-outside.jpg', alt: 'Members of Radhe Radhe Self Help Group holding their Karwas outside the group centre in Village Ugrah', category: 'Our Team', featured: true },
+  { src: '/images/team/group-workshop.jpg', alt: 'The women of the group inside the workshop, surrounded by festive stock', category: 'Our Team' },
+  { src: '/images/team/leadership.jpg', alt: 'Group leadership with Karwas at the entrance of the Radhe Radhe centre', category: 'Our Team' },
+  { src: '/images/team/workshop-painting.jpg', alt: 'Women painting clay cups and packing diyas on the workshop floor', category: 'Workshop', featured: true },
+  { src: '/images/team/workshop-packing.jpg', alt: 'Packing finished pieces into sacks for dispatch', category: 'Workshop' },
+  { src: '/images/team/member-1.jpg', alt: 'A member receiving her work kit from the group lead', category: 'Our Team' },
+  { src: '/images/team/member-2.jpg', alt: 'A member and the group lead at the workshop', category: 'Our Team' },
+  { src: '/images/team/member-3.jpg', alt: 'Handing over finished work at the workshop', category: 'Our Team' },
+  { src: '/images/team/member-4.jpg', alt: 'A young member of the group with the group lead', category: 'Our Team' },
+  { src: '/images/team/member-5.jpg', alt: 'A member receiving her share at the group centre', category: 'Our Team' },
+  { src: '/images/team/member-6.jpg', alt: 'A member and the group lead with a work kit', category: 'Our Team' },
+  { src: '/images/team/member-7.jpg', alt: 'Members of the group at the workshop', category: 'Our Team' },
+  { src: '/images/products/d1/1.jpg', alt: 'Round gold-rim clay diya filled with lime wax', category: 'Wax Diya', featured: true },
+  { src: '/images/products/d2/1.jpg', alt: 'Round silver-rim clay diya filled with turquoise wax', category: 'Wax Diya' },
+  { src: '/images/products/d3/2.jpg', alt: 'Paisley-shaped gold diya filled with turquoise wax', category: 'Wax Diya' },
+  { src: '/images/products/d4/2.jpg', alt: 'Four-petal gold flower diya filled with orange wax', category: 'Wax Diya' },
+  { src: '/images/products/d1/2.jpg', alt: 'Gold-rim diya filled with pink wax', category: 'Wax Diya' },
+  { src: '/images/products/d3/1.jpg', alt: 'Paisley-shaped gold diya filled with green wax', category: 'Wax Diya' },
+  { src: '/images/products/d2/3.jpg', alt: 'Silver-rim diya filled with rose wax', category: 'Wax Diya' },
+  { src: '/images/products/d4/1.jpg', alt: 'Silver flower diya filled with turquoise wax', category: 'Wax Diya' },
   { src: '/images/products/p13/1.jpg', alt: 'Premium lidded maroon Karwa with double golden sequin borders', category: 'Premium Painted', featured: true },
   { src: '/images/products/p16/1.jpg', alt: 'Swastik Karwa with a lit diya on a brass thali', category: 'Swastik Karwa', featured: true },
   { src: '/images/products/p1/1.jpg', alt: 'Rose-pink designer latkan Karwa with colourful tassels', category: 'Designer Latkan', featured: true },
@@ -146,4 +167,20 @@ export const galleryItems: GalleryItem[] = [
   { src: '/images/events/event-5.jpg', alt: 'Handcrafted clay Karwas neatly arranged at the Radhe Radhe exhibition stall', category: 'Our Events' },
   { src: '/images/events/event-6.jpg', alt: 'Visitors exploring the Radhe Radhe Self Help Group stall at the government mela', category: 'Our Events' },
   { src: '/images/events/event-7.jpg', alt: 'The Radhe Radhe team welcoming officials to their government-supported handicraft stall', category: 'Our Events' },
+];
+
+/** Short muted clips from the workshop, optimised into /public/videos by scripts/optimize-media.sh. */
+const v = (name: string) => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.jpg` });
+
+export const videos: VideoClip[] = [
+  { ...v('diya-batch'), title: 'A day’s batch', caption: 'Hundreds of diyas painted and laid out to dry.', orientation: 'portrait' },
+  { ...v('wax-diyas'), title: 'Wax-filled diyas', caption: 'Gold and silver moulds filled with coloured wax.', orientation: 'landscape' },
+  { ...v('red-diyas'), title: 'Fresh off the brush', caption: 'Red and silver diyas waiting for their wicks.', orientation: 'portrait' },
+  { ...v('plain-karwa'), title: 'The plain Karwa', caption: 'Every design starts from this fired clay body.', orientation: 'landscape' },
+  { ...v('packing'), title: 'Packing for dispatch', caption: 'Sacks are tied by hand before orders leave the village.', orientation: 'portrait' },
+  { ...v('packed-diya'), title: 'Packed one by one', caption: 'Each diya is sealed in its own sleeve.', orientation: 'portrait' },
+  { ...v('gold-diya'), title: 'Checking the finish', caption: 'Every piece is turned over and inspected by hand.', orientation: 'landscape' },
+  { ...v('kulhad'), title: 'Small clay cups', caption: 'Hand-finished cups from the same clay.', orientation: 'landscape' },
+  { ...v('plain-karwa-detail'), title: 'Up close', caption: 'Smooth fired clay, before any paint.', orientation: 'landscape' },
+  { ...v('stock'), title: 'Festival stock', caption: 'Wrapped pieces stacked high in the store room.', orientation: 'portrait' },
 ];
