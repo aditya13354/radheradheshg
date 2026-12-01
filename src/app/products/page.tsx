@@ -6,8 +6,8 @@ import { CtaBand } from '@/components/sections/CtaBand';
 export const metadata: Metadata = {
   title: 'Products & Collections | Handmade Clay Karwa, Pots & Handicrafts',
   description:
-    'Explore handcrafted clay Karwas by Radhe Radhe Self Help Group, Saharanpur — traditional, premium hand-painted, Swastik, designer latkan and mirror-work Karwas for Karwa Chauth. Retail, wholesale, bulk & OEM available. Buy Karwa for Karwa Chauth.',
-  keywords: ['Buy Clay Karwa', 'Handmade Karwa Chauth Karwa', 'Designer Latkan Karwa', 'Swastik Karwa', 'Premium Painted Karwa', 'Mirror Work Karwa', 'Wholesale Clay Karwa', 'Handcrafted Karwa India'],
+    'Explore handcrafted clay Karwas by Radhe Radhe Self Help Group, Saharanpur — traditional, premium hand-painted, Swastik, designer latkan and mirror-work Karwas for Karwa Chauth, plus wax-filled clay diyas for Diwali. Retail, wholesale, bulk & OEM available. Buy Karwa for Karwa Chauth.',
+  keywords: ['Buy Clay Karwa', 'Handmade Karwa Chauth Karwa', 'Designer Latkan Karwa', 'Swastik Karwa', 'Premium Painted Karwa', 'Mirror Work Karwa', 'Wax Filled Diya', 'Clay Wax Diya Wholesale', 'Wholesale Clay Karwa', 'Handcrafted Karwa India'],
   alternates: { canonical: '/products' },
   openGraph: {
     title: 'Products & Collections | Radhe Radhe Self Help Group',

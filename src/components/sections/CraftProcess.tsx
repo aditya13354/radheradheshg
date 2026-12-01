@@ -12,7 +12,7 @@ const steps = [
 export function CraftProcess() {
   return (
     <section className="bg-sand/70">
-      <div className="section container-px grid gap-14 lg:grid-cols-12 lg:gap-8">
+      <div className="section container-px grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+3rem)]">
             <Reveal>
@@ -37,7 +37,7 @@ export function CraftProcess() {
             <Reveal
               as="li"
               key={s.t}
-              className="group grid grid-cols-[3.5rem_1fr] gap-4 border-t border-ink/15 py-9 last:border-b sm:grid-cols-[5rem_1fr] sm:py-12"
+              className="group grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 border-t border-ink/15 py-9 last:border-b sm:grid-cols-[5rem_minmax(0,1fr)] sm:py-12"
             >
               <span className="font-display text-2xl italic leading-none text-maroon sm:text-3xl">0{i + 1}</span>
               <div>

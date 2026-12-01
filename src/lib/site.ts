@@ -6,7 +6,7 @@ export const siteConfig = {
   url: 'https://radheradheshg.com',
   tagline: 'Handcrafted Clay Creations, Made by Rural Women',
   description:
-    'Radhe Radhe Self Help Group (radheradheshg.com) — premium handmade clay Karwas, festive décor, decorative pots and customised handicrafts by women artisans of Village Ugrah, Saharanpur, Uttar Pradesh. Wholesale, bulk & OEM orders. Contact: +91 9719266605.',
+    'Radhe Radhe Self Help Group (radheradheshg.com) — premium handmade clay Karwas, wax-filled diyas, festive décor, decorative pots and customised handicrafts by women artisans of Village Ugrah, Saharanpur, Uttar Pradesh. Wholesale, bulk & OEM orders. Contact: +91 9719266605.',
   phones: ['9719266605', '9719266606'],
   whatsapp: '919719266605',
   email: 'radheradheshg@gmail.com',
@@ -55,6 +55,9 @@ export const siteConfig = {
     'Indian Handicrafts',
     'Navgrah Samrani Cup',
     'Clay Diya',
+    'Wax Filled Diya',
+    'Wax Diya Wholesale',
+    'Diwali Wax Diya',
     'Terracotta Products',
     'Handmade Pottery India',
     // Hindi / transliteration keywords

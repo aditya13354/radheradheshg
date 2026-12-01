@@ -16,7 +16,7 @@ export function TeamSection() {
           </div>
           <p className="max-w-md text-base leading-relaxed text-ink/70 lg:col-span-4 lg:col-start-9">
             Most of our members live within walking distance of the centre. They shape, paint, fill
-            and pack around their own household routines, and are paid for every piece they finish.
+            and pack around their own household routines.
           </p>
         </Reveal>
 
